@@ -1,0 +1,689 @@
+{
+ "metric": "probe rate = bytes downloaded / total fetch time (one GET per site, redirects followed, 10s timeout); rate_kbs = bytes / total_ms",
+ "probed_at": "2026-12-07T04:35:21Z",
+ "reachable": 85,
+ "results": {
+  "https://369.somacosf.com": {
+   "bytes": 3956,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 1.57,
+   "status": 200,
+   "total_ms": 2527.0
+  },
+  "https://atlas.somacosf.com": {
+   "bytes": 41363,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 14.49,
+   "status": 200,
+   "total_ms": 2854.6
+  },
+  "https://austinsays.com": {
+   "bytes": 50933,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 17.16,
+   "status": 200,
+   "total_ms": 2968.1
+  },
+  "https://build.somacosf.com": {
+   "bytes": 56663,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 18.38,
+   "status": 200,
+   "total_ms": 3082.9
+  },
+  "https://cayman.somacosf.com": {
+   "bytes": 65519,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 21.24,
+   "status": 200,
+   "total_ms": 3085.0
+  },
+  "https://chicagosays.com": {
+   "bytes": 50770,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 17.84,
+   "status": 200,
+   "total_ms": 2846.0
+  },
+  "https://dc.somacosf.com": {
+   "bytes": 4201,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 0.88,
+   "status": 200,
+   "total_ms": 4774.8
+  },
+  "https://dc.somacosf.com/atlas/dc.html": {
+   "bytes": 4201,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 1.62,
+   "status": 200,
+   "total_ms": 2596.6
+  },
+  "https://dc.somacosf.com/bet.html": {
+   "bytes": 10944,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 4.43,
+   "status": 200,
+   "total_ms": 2468.7
+  },
+  "https://dc.somacosf.com/bom.html": {
+   "bytes": 15730,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 5.93,
+   "status": 200,
+   "total_ms": 2651.0
+  },
+  "https://dc.somacosf.com/dc-graph.html": {
+   "bytes": 16852,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 5.97,
+   "status": 200,
+   "total_ms": 2822.2
+  },
+  "https://dc.somacosf.com/dc-map.html": {
+   "bytes": 74722,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 24.5,
+   "status": 200,
+   "total_ms": 3050.0
+  },
+  "https://dc.somacosf.com/hex.html": {
+   "bytes": 20745,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 11.5,
+   "status": 200,
+   "total_ms": 1803.1
+  },
+  "https://dc.somacosf.com/splat-map.html": {
+   "bytes": 79,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 0.04,
+   "status": 404,
+   "total_ms": 2000.8
+  },
+  "https://dcpm.somacosf.com": {
+   "bytes": 226117,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 45.06,
+   "status": 200,
+   "total_ms": 5018.3
+  },
+  "https://estate.somacosf.com": {
+   "bytes": 72900,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 26.69,
+   "status": 200,
+   "total_ms": 2731.2
+  },
+  "https://ex.somacosf.com": {
+   "bytes": 27765,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 6.39,
+   "status": 200,
+   "total_ms": 4342.4
+  },
+  "https://ex.somacosf.com/ex.html": {
+   "bytes": 27765,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 13.57,
+   "status": 200,
+   "total_ms": 2045.7
+  },
+  "https://fractal.somacosf.com": {
+   "bytes": 31987,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 13.17,
+   "status": 200,
+   "total_ms": 2428.9
+  },
+  "https://fractal.somacosf.com/pull": {
+   "bytes": 20201,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 9.72,
+   "status": 200,
+   "total_ms": 2077.5
+  },
+  "https://fractal.somacosf.com/targets": {
+   "bytes": 28243,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 13.78,
+   "status": 200,
+   "total_ms": 2050.0
+  },
+  "https://game.somacosf.com": {
+   "bytes": 86974,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 35.32,
+   "status": 200,
+   "total_ms": 2462.1
+  },
+  "https://game.somacosf.com/td": {
+   "bytes": 46424,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 20.08,
+   "status": 200,
+   "total_ms": 2312.1
+  },
+  "https://geohex.somacosf.com": {
+   "bytes": 22955,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 17.44,
+   "status": 200,
+   "total_ms": 1316.2
+  },
+  "https://geohex.somacosf.com/": {
+   "bytes": 22955,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 18.93,
+   "status": 200,
+   "total_ms": 1212.8
+  },
+  "https://geohex.somacosf.com/markets/": {
+   "bytes": 8249,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 3.0,
+   "status": 200,
+   "total_ms": 2750.5
+  },
+  "https://geohex.somacosf.com/shells/": {
+   "bytes": 8392,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 3.46,
+   "status": 200,
+   "total_ms": 2422.5
+  },
+  "https://github.com/SoMaCoSF/imbuuid_itpm": {
+   "bytes": 189248,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 51.95,
+   "status": 200,
+   "total_ms": 3643.2
+  },
+  "https://github.com/SoMaCoSF/mission_control": {
+   "bytes": 223984,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 72.21,
+   "status": 404,
+   "total_ms": 3101.8
+  },
+  "https://github.com/SoMaCoSF/muse-identity": {
+   "bytes": 223967,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 68.04,
+   "status": 404,
+   "total_ms": 3291.9
+  },
+  "https://hex.somacosf.com": {
+   "bytes": 123816,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 57.12,
+   "status": 200,
+   "total_ms": 2167.6
+  },
+  "https://hxphxh.somacosf.com": {
+   "bytes": 8735,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 4.47,
+   "status": 200,
+   "total_ms": 1952.6
+  },
+  "https://hxphxh.somacosf.com/": {
+   "bytes": 8735,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 4.92,
+   "status": 200,
+   "total_ms": 1775.7
+  },
+  "https://imbue.somacosf.com": {
+   "bytes": 23975,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 11.03,
+   "status": 200,
+   "total_ms": 2173.5
+  },
+  "https://imbuuid-pitch.vercel.app": {
+   "bytes": 26017,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 10.99,
+   "status": 200,
+   "total_ms": 2368.0
+  },
+  "https://itpm.somacosf.com": {
+   "bytes": 120417,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 48.77,
+   "status": 200,
+   "total_ms": 2468.9
+  },
+  "https://kestrel.somacosf.com": {
+   "bytes": 8083,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 3.45,
+   "status": 200,
+   "total_ms": 2339.6
+  },
+  "https://library.somacosf.com": {
+   "bytes": 76766,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 30.81,
+   "status": 200,
+   "total_ms": 2491.6
+  },
+  "https://live.somacosf.com": {
+   "bytes": 80170,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 15.18,
+   "status": 200,
+   "total_ms": 5283.0
+  },
+  "https://live.somacosf.com/analysis.html": {
+   "bytes": 29674,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 13.81,
+   "status": 200,
+   "total_ms": 2148.0
+  },
+  "https://live.somacosf.com/live.html": {
+   "bytes": 80170,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 35.16,
+   "status": 200,
+   "total_ms": 2280.3
+  },
+  "https://live.somacosf.com/paper.html": {
+   "bytes": 54447,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 26.51,
+   "status": 200,
+   "total_ms": 2053.9
+  },
+  "https://live.somacosf.com/proposals.html": {
+   "bytes": 97902,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 48.06,
+   "status": 200,
+   "total_ms": 2037.2
+  },
+  "https://logic.somacosf.com": {
+   "bytes": 15690,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 7.68,
+   "status": 200,
+   "total_ms": 2042.4
+  },
+  "https://londonsays.com": {
+   "bytes": 49683,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 28.01,
+   "status": 200,
+   "total_ms": 1774.1
+  },
+  "https://losangelessays.com": {
+   "bytes": 50929,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 20.41,
+   "status": 200,
+   "total_ms": 2495.6
+  },
+  "https://mermaid.somacosf.com": {
+   "bytes": 27600,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 16.0,
+   "status": 200,
+   "total_ms": 1725.5
+  },
+  "https://miamisays.com": {
+   "bytes": 50392,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 16.93,
+   "status": 200,
+   "total_ms": 2977.1
+  },
+  "https://parissays.com": {
+   "bytes": 50246,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 15.93,
+   "status": 200,
+   "total_ms": 3153.8
+  },
+  "https://pay.somacosf.com": {
+   "bytes": 7359,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 2.84,
+   "status": 200,
+   "total_ms": 2587.0
+  },
+  "https://pay.somacosf.com/": {
+   "bytes": 7359,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 3.01,
+   "status": 200,
+   "total_ms": 2446.4
+  },
+  "https://pay.somacosf.com/blood": {
+   "bytes": 60537,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 12.1,
+   "status": 200,
+   "total_ms": 5004.8
+  },
+  "https://pay.somacosf.com/demo/": {
+   "bytes": 6848,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 2.96,
+   "status": 200,
+   "total_ms": 2315.2
+  },
+  "https://pay.somacosf.com/docs/": {
+   "bytes": 79,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 0.03,
+   "status": 404,
+   "total_ms": 2424.0
+  },
+  "https://pay.somacosf.com/media": {
+   "bytes": 7037,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 1.62,
+   "status": 200,
+   "total_ms": 4348.9
+  },
+  "https://pay.somacosf.com/media/pay-lockup.png": {
+   "bytes": 160683,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 73.75,
+   "status": 200,
+   "total_ms": 2178.6
+  },
+  "https://planck.somacosf.com": {
+   "bytes": 10349,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 4.31,
+   "status": 200,
+   "total_ms": 2401.0
+  },
+  "https://portfolio.somacosf.com": {
+   "bytes": 6872,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 5.05,
+   "status": 200,
+   "total_ms": 1360.8
+  },
+  "https://proof.somacosf.com": {
+   "bytes": 5525,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 2.25,
+   "status": 200,
+   "total_ms": 2452.9
+  },
+  "https://sanfranciscosays.com": {
+   "bytes": 51040,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 16.95,
+   "status": 200,
+   "total_ms": 3011.9
+  },
+  "https://scpm.somacosf.com": {
+   "bytes": 80375,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 24.95,
+   "status": 200,
+   "total_ms": 3221.2
+  },
+  "https://scpm.somacosf.com/": {
+   "bytes": 80375,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 27.96,
+   "status": 200,
+   "total_ms": 2874.6
+  },
+  "https://scpm.somacosf.com/status.html": {
+   "bytes": 29042,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 10.61,
+   "status": 200,
+   "total_ms": 2737.0
+  },
+  "https://scpm.somacosf.com/topdown.html": {
+   "bytes": 24838,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 10.67,
+   "status": 200,
+   "total_ms": 2328.6
+  },
+  "https://sidc.somacosf.com": {
+   "bytes": 21522,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 7.64,
+   "status": 200,
+   "total_ms": 2818.8
+  },
+  "https://somacoprotocol.slack.com": {
+   "bytes": 74262,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 26.37,
+   "status": 403,
+   "total_ms": 2816.4
+  },
+  "https://somacoprotocol.slack.com/archives/C0CDQAUJYCT": {
+   "bytes": 74157,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 15.06,
+   "status": 403,
+   "total_ms": 4924.5
+  },
+  "https://sonomasays.com": {
+   "bytes": 5707,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 1.7,
+   "status": 200,
+   "total_ms": 3363.1
+  },
+  "https://spoc-austin.vercel.app": {
+   "bytes": 99,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 0.03,
+   "status": 503,
+   "total_ms": 2975.8
+  },
+  "https://spoc-chicago.vercel.app": {
+   "bytes": 99,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 0.04,
+   "status": 503,
+   "total_ms": 2822.4
+  },
+  "https://spoc-london.vercel.app": {
+   "bytes": 99,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 0.03,
+   "status": 503,
+   "total_ms": 2841.3
+  },
+  "https://spoc-losangeles.vercel.app": {
+   "bytes": 99,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 0.03,
+   "status": 503,
+   "total_ms": 3261.9
+  },
+  "https://spoc-miami.vercel.app": {
+   "bytes": 99,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 0.03,
+   "status": 503,
+   "total_ms": 3017.0
+  },
+  "https://spoc-newyork.vercel.app": {
+   "bytes": 99,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 0.03,
+   "status": 503,
+   "total_ms": 3093.7
+  },
+  "https://spoc-paris.vercel.app": {
+   "bytes": 99,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 0.03,
+   "status": 503,
+   "total_ms": 2935.4
+  },
+  "https://spoc-sanfrancisco.vercel.app": {
+   "bytes": 99,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 0.04,
+   "status": 503,
+   "total_ms": 2567.6
+  },
+  "https://spoc-sonoma.vercel.app": {
+   "bytes": 99,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 0.04,
+   "status": 503,
+   "total_ms": 2566.7
+  },
+  "https://spoc-tokyo.vercel.app": {
+   "bytes": 99,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 0.04,
+   "status": 503,
+   "total_ms": 2488.9
+  },
+  "https://spoc.somacosf.com": {
+   "bytes": 99,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 0.06,
+   "status": 503,
+   "total_ms": 1800.0
+  },
+  "https://status.somacosf.com": {
+   "bytes": 33118,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 13.01,
+   "status": 200,
+   "total_ms": 2545.3
+  },
+  "https://tokyosays.com": {
+   "bytes": 43638,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 21.68,
+   "status": 200,
+   "total_ms": 2012.4
+  },
+  "https://umbit.somacosf.com": {
+   "bytes": 13974,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 9.54,
+   "status": 200,
+   "total_ms": 1465.4
+  },
+  "https://vox.somacosf.com": {
+   "bytes": 32163,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 24.65,
+   "status": 200,
+   "total_ms": 1305.0
+  },
+  "https://vox.sonomasays.com": {
+   "bytes": 14172,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 8.44,
+   "status": 200,
+   "total_ms": 1679.4
+  },
+  "https://www.newyorksays.com": {
+   "bytes": 50338,
+   "error": null,
+   "ok": true,
+   "rate_kbs": 27.36,
+   "status": 200,
+   "total_ms": 1840.1
+  }
+ },
+ "sites": 85,
+ "unreachable": 0
+}

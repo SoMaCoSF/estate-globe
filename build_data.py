@@ -19,11 +19,14 @@ Every somacosf.com subdomain gets its own deterministic color (founder
 rule, 2026-11-21): hue from an FNV-1a hash of the host, with the gold
 band (32 to 58 degrees) shifted out so gold stays reserved for the rays.
 Says city sites sit at their true coordinates; everything else is placed
-deterministically from the same hash. Ambient flow values are decorative
-(AMBIENT), seeded from the hash.
+deterministically from the same hash. Flow values are MEASURED, never
+seeded: probe.py fetches each site once per build and the page shows
+the probe rate (bytes downloaded / fetch time) from that fetch.
 """
-import json, pathlib, subprocess
+import json, pathlib, subprocess, sys
 from urllib.parse import urlparse
+
+import probe as probe_mod
 
 ROOT = pathlib.Path.home() / "workspace"
 REG = ROOT / "sites/imbuuid-registry/registry.json"
@@ -378,6 +381,17 @@ def build_timeline(key, host, url, deliveries):
 def main():
     d = json.loads(REG.read_text())
     recs = d["records"]
+    # measured flow: one probe fetch per site URL, baked in below.
+    # --no-probe reuses the last assets/probe.json (offline rebuild).
+    if "--no-probe" in sys.argv:
+        probe_doc = probe_mod.load_probe()
+        print(f"probe: reused {probe_doc['probed_at']} "
+              f"({probe_doc['reachable']} reachable, {probe_doc['unreachable']} unreachable)")
+    else:
+        probe_doc = probe_mod.run_probe([r.get("url") or "" for r in recs])
+        print(f"probe: {probe_doc['sites']} urls at {probe_doc['probed_at']} — "
+              f"{probe_doc['reachable']} reachable, {probe_doc['unreachable']} unreachable")
+    probe_results = probe_doc["results"]
     by_uuid = {r.get("uuid"): r for r in recs}
     deliveries = [json.loads(l) for l in DELIV.read_text().splitlines() if l.strip()]
     repo_births, gist_births = fetch_births()
@@ -444,6 +458,8 @@ def main():
                                  "label": "Gist born: " + gtitle})
                 tl_counts["gists"] += 1
         timeline.sort(key=lambda e: e["date"], reverse=True)
+        pr = probe_results.get(url) or {"status": None, "total_ms": 0,
+                                         "bytes": 0, "rate_kbs": 0.0, "ok": False}
         nodes.append({
             "host": host,
             "label": label,
@@ -456,9 +472,11 @@ def main():
             "lat": lat,
             "lon": lon,
             "real": real,
-            "base": round(2 + (h % 880) / 10.0, 1),      # ambient flow seed
-            "speed": round(0.11 + ((h >> 5) % 100) / 220.0, 3),
-            "phase": round(((h >> 3) % 628) / 100.0, 2),
+            "probeStatus": pr["status"],
+            "probeMs": pr["total_ms"],
+            "probeBytes": pr["bytes"],
+            "probeRate": pr["rate_kbs"],   # KB/s, measured by probe.py
+            "probeOk": pr["ok"],
             "uuid": r.get("uuid", ""),
             "parentName": parent_name,
             "mint": r.get("mint", ""),
@@ -469,6 +487,11 @@ def main():
     payload = {
         "records": len(recs),
         "generated_from": "sites/imbuuid-registry/registry.json",
+        "probe": {"probed_at": probe_doc["probed_at"],
+                  "metric": probe_doc["metric"],
+                  "sites": probe_doc["sites"],
+                  "reachable": probe_doc["reachable"],
+                  "unreachable": probe_doc["unreachable"]},
         "hub": {"label": "San Francisco hub", "lat": 37.7749, "lon": -122.4194},
         "nodes": nodes,
     }

@@ -69,7 +69,7 @@
   #cardOpen{display:inline-block;margin-top:14px;font-size:12px;letter-spacing:.14em;
         text-decoration:none;border:1px solid var(--line);padding:8px 14px}
   #cardOpen:hover{border-color:currentColor}
-  footer{position:fixed;left:38px;bottom:30px;z-index:3;pointer-events:none;
+  footer{position:fixed;left:38px;bottom:30px;z-index:3;pointer-events:none;max-width:660px;
          font-size:11.5px;line-height:1.8;color:var(--dim)}
   footer .gold{color:var(--gold)}
   #fallback{position:fixed;inset:0;display:none;place-items:center;text-align:center;color:var(--dim);
@@ -146,7 +146,7 @@
           backdrop-filter:blur(10px);opacity:.94}
     .mbarFlow{flex:1;font-size:17px;color:#f2f6fd;font-variant-numeric:tabular-nums;white-space:nowrap}
     .mbarFlow small{font-size:11px;color:var(--dim)}
-    .mbarAmb{margin-left:9px;font-size:9px;letter-spacing:.26em;color:var(--gold)}
+    .mbarMeas{margin-left:9px;font-size:9px;letter-spacing:.26em;color:var(--gold)}
     #sitesBtn{font-family:inherit;font-size:11px;letter-spacing:.24em;color:var(--ink);
               background:rgba(132,148,173,.10);border:1px solid var(--line);padding:9px 16px;cursor:pointer}
     aside{display:none}
@@ -188,7 +188,10 @@
     <div class="cr"><span>MEMBER OF</span><b id="cardMember"></b></div>
     <div class="cr"><span>REGISTRY GRADE</span><b id="cardGrade"></b></div>
     <div class="cr"><span>MINT</span><b id="cardMint"></b></div>
-    <div class="cr"><span>AMBIENT FLOW</span><b id="cardFlow"></b></div>
+    <div class="cr"><span>PROBE RATE</span><b id="cardFlow"></b></div>
+    <div class="cr"><span>RESPONSE</span><b id="cardMs"></b></div>
+    <div class="cr"><span>DOWNLOADED</span><b id="cardBytes"></b></div>
+    <div class="cr"><span>PROBED</span><b id="cardProbed"></b></div>
   </div>
   <div class="cardNote">Identity is infrastructure. The address names the thing,
   the registry grades it, and the delivery chain receipts everything that lands on it.</div>
@@ -212,21 +215,21 @@
 </div>
 
 <div id="mbar">
-  <div class="mbarFlow"><span id="mbarTotal">0</span><small> Gb/s</small><span class="mbarAmb">AMBIENT</span></div>
+  <div class="mbarFlow"><span id="mbarTotal">0</span><small id="mbarUnit"> KB/s</small><span class="mbarMeas">MEASURED</span></div>
   <button id="sitesBtn" type="button" aria-expanded="false">SITES</button>
 </div>
 
 <header>
   <div class="eyebrow"><b>SOMACOSF</b> · THE ESTATE ON A GLOBE</div>
-  <div id="total">0<small> Gb/s</small></div>
-  <div class="flowlabel">AMBIENT FLOW</div>
+  <div id="total">0<small> KB/s</small></div>
+  <div class="flowlabel" id="flowlabel">MEASURED PROBE RATE</div>
   <p class="sub" id="counts"></p>
   <p id="layerLine"></p>
   <div id="clock"></div>
 </header>
 
 <aside>
-  <h2><span>SITES BY <b>AMBIENT FLOW</b></span><button id="sheetClose" type="button" aria-label="Close site list">×</button></h2>
+  <h2><span>SITES BY <b>PROBE RATE</b></span><button id="sheetClose" type="button" aria-label="Close site list">×</button></h2>
   <div id="board"></div>
 </aside>
 
@@ -235,8 +238,9 @@
   <div>Switch layers to see one network at a time. Each card carries the thing's identity, ancestry, and timeline from the record.</div>
   <div><span class="gold">Gold rays</span> run from the San Francisco hub to every site.</div>
   <div>Each subdomain keeps its own color. Says cities sit at their true coordinates.</div>
-  <div style="color:var(--faint)">Ambient motion only. This globe carries no live traffic feed;
-  the rays are decorative, and the figures are seeded from the registry, not measured.</div>
+  <div style="color:var(--faint)" id="probeNote">Every figure on this page is measured, not seeded.
+  At build time each site was fetched once; its probe rate is the bytes downloaded divided by
+  the fetch time, and the header total is the sum of those rates. Sites that could not be fetched read 0.</div>
 </footer>
 
 <div id="fallback"><div>ESTATE GLOBE<br>
@@ -272,7 +276,7 @@ for (const n of nodes) {
   row.innerHTML = '<span class="dot" style="color:' + n.color + ';background:' + n.color + '"></span>' +
     '<span class="nm" style="color:' + n.color + '">' + n.board + '</span>' +
     '<span class="bar"><i style="background:' + n.color + '"></i></span>' +
-    '<span class="val">0<small> Gb/s</small></span>';
+    '<span class="val">—</span>';
   boardEl.appendChild(row);
   rows.set(n, { row, bar: row.querySelector('.bar i'), val: row.querySelector('.val') });
   row.addEventListener('click', () => {
@@ -284,6 +288,16 @@ document.getElementById('counts').textContent =
   DATA.records + ' registry records · ' + nodes.length + ' sites · ' +
   nodes.filter(n => n.host.endsWith('.somacosf.com')).length +
   ' somacosf.com subdomains, each in its own color';
+/* measured-data statement: the probe date rides with every figure */
+const PROBE = DATA.probe || { probed_at: '', reachable: 0, sites: 0 };
+const probeDate = (PROBE.probed_at || '').slice(0, 10);
+document.getElementById('flowlabel').textContent =
+  'MEASURED PROBE RATE · PROBED ' + probeDate;
+document.getElementById('probeNote').textContent =
+  'Every figure on this page is measured, not seeded. On ' + probeDate +
+  ' each site was fetched once (' + PROBE.reachable + ' of ' + PROBE.sites +
+  ' answered); a site\'s probe rate is the bytes downloaded divided by the fetch time. ' +
+  'The header total is the sum of the measured rates. Sites that could not be fetched read 0.';
 
 /* Layers are data, not code. Each layer is a small declarative document
    (assets/layers/*.json, baked into assets/layers.js by build_data.py)
@@ -349,27 +363,36 @@ setInterval(() => {
     ' · SAN FRANCISCO HUB';
 }, 1000);
 
-function flowOf(n, t) {
-  return n.base * (0.72 + 0.28 * Math.sin(t * n.speed + n.phase)) *
-         (0.9 + 0.1 * Math.sin(t * 0.05 + n.phase * 2));
+/* Every figure is the measured probe rate from assets/probe.json,
+   baked into nodes.js at build time: bytes downloaded / fetch time.
+   The values never drift; the refresh below only re-renders them. */
+function fmtRate(v) {          /* KB/s -> [number, unit] */
+  if (v >= 1000) return [(v / 1000).toFixed(2), 'Mb/s'];
+  if (v >= 100) return [v.toFixed(0), 'KB/s'];
+  if (v >= 10) return [v.toFixed(1), 'KB/s'];
+  return [v.toFixed(2), 'KB/s'];
 }
+function rateOf(n) { return n.probeOk ? (n.probeRate || 0) : 0; }
 const totalEl = document.getElementById('total');
 const mbarTotalEl = document.getElementById('mbarTotal');
+const mbarUnitEl = document.getElementById('mbarUnit');
 setInterval(() => {
-  const t = performance.now() / 1000;
   let total = 0, max = 0.001;
   const act = nodes.filter(n => n._inLayer);
-  const vals = act.map(n => { const v = flowOf(n, t); total += v; if (v > max) max = v; return v; });
+  const vals = act.map(n => { const v = rateOf(n); total += v; if (v > max) max = v; return v; });
   const order = act.map((n, i) => i).sort((a, b) => vals[b] - vals[a]);
   order.forEach((ai, rank) => {
     const n = act[ai], r = rows.get(n), v = vals[ai];
     r.row.style.order = rank;
     r.bar.style.width = (100 * v / max).toFixed(1) + '%';
-    r.val.innerHTML = v.toFixed(1) + '<small> Gb/s</small>';
+    const f = fmtRate(v);
+    r.val.innerHTML = f[0] + '<small> ' + f[1] + '</small>';
   });
-  totalEl.innerHTML = total.toLocaleString('en-US', { maximumFractionDigits: 0 }) + '<small> Gb/s</small>';
-  mbarTotalEl.textContent = total.toLocaleString('en-US', { maximumFractionDigits: 0 });
-  updateCardFlow();
+  const tf = fmtRate(total);
+  totalEl.innerHTML = tf[0] + '<small> ' + tf[1] + '</small>';
+  mbarTotalEl.textContent = tf[0];
+  mbarUnitEl.textContent = ' ' + tf[1];
+  updateCardProbe();
 }, 600);
 
 /* detail card */
@@ -449,7 +472,7 @@ function openCard(n) {
   cardEl.hidden = false;
   for (const [node, r] of rows) r.row.classList.toggle('sel', node === n);
   if (estateAPI) estateAPI.select(n);
-  updateCardFlow();
+  updateCardProbe();
 }
 function closeCard() {
   cardNode = null;
@@ -457,10 +480,20 @@ function closeCard() {
   for (const r of rows.values()) r.row.classList.remove('sel');
   if (estateAPI) estateAPI.select(null);
 }
-function updateCardFlow() {
+function updateCardProbe() {
   if (!cardNode) return;
-  const v = flowOf(cardNode, performance.now() / 1000);
-  document.getElementById('cardFlow').innerHTML = v.toFixed(1) + ' <small>Gb/s · AMBIENT</small>';
+  const n = cardNode;
+  const f = fmtRate(rateOf(n));
+  document.getElementById('cardFlow').innerHTML = n.probeOk
+    ? f[0] + ' <small>' + f[1] + ' · MEASURED</small>'
+    : '0 <small>KB/s · UNREACHABLE AT PROBE</small>';
+  document.getElementById('cardMs').textContent = n.probeOk
+    ? Math.round(n.probeMs).toLocaleString('en-US') + ' ms · HTTP ' + n.probeStatus
+    : 'NO RESPONSE';
+  document.getElementById('cardBytes').innerHTML = n.probeOk
+    ? (n.probeBytes / 1000).toFixed(1) + ' KB <small>' + n.probeBytes.toLocaleString('en-US') + ' bytes</small>'
+    : '0 bytes';
+  document.getElementById('cardProbed').textContent = probeDate;
 }
 document.getElementById('cardClose').addEventListener('click', closeCard);
 

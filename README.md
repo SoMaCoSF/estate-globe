@@ -56,7 +56,7 @@ becomes a browser for the estate.
   three idle seconds. One finger does the same on touch screens.
 * Hover a node to see its name. Click or tap a node and a detail card
   opens: the site name in its own color, its title, its URL, the
-  registry grade recorded for it, and its ambient flow figure. A gold
+  registry grade recorded for it, and its measured probe rate. A gold
   ring marks the selected node on the globe. Click empty space or the
   card's close button to dismiss it.
 * Click a row in the leaderboard and the globe flies to that site and
@@ -155,18 +155,29 @@ At 720px wide and below, the layout changes around the same globe:
   the screen height, and the globe lifts so the selected node stays in
   the open sky above it where possible.
 * The header compacts to the title and total on one line, with the
-  AMBIENT label kept. The pop panel fills most of the screen, still
+  the MEASURED label kept. The pop panel fills most of the screen, still
   inside the page.
 
 ## Data, honestly
 
-The flow figures are **AMBIENT**: decorative values seeded from the
-registry and eased by sine curves. No live traffic feed exists for the
-estate today, and this page does not claim one. The live telemetry globe
-is a separate mission control build that waits on per-domain bandwidth
-instrumentation. What is real here is the inventory and the record: the
-sites, their hosts, their registry grades, their identities and
-ancestors, and their colors all come from
+The flow figures are **MEASURED**. At build time `probe.py` fetches
+every registry site's URL exactly once (one GET, redirects followed,
+10-second timeout, response body read in full) and records the HTTP
+status, the total fetch time, and the bytes downloaded per site in
+`assets/probe.json`. A site's **probe rate** is bytes downloaded
+divided by total fetch time (KB/s, KB = 1000 bytes); the leaderboard
+ranks by that rate and the header total is the sum of the measured
+rates across the active layer. A site that cannot be fetched at all
+reads 0; an HTTP error status is still a measurement, and the status
+is shown on the site's card beside its rate. The figures never drift:
+the arcs and pulses still animate so the globe stays readable, but
+their magnitudes and every displayed number come from the probe and
+do not change with time. Re-run the probe by rebuilding:
+`python3 build_data.py` probes fresh; `python3 build_data.py
+--no-probe` reuses the last `assets/probe.json` for an offline
+rebuild. What is real here is the inventory, the record, and now the
+measurement: the sites, their hosts, their registry grades, their
+identities and ancestors, and their colors all come from
 `sites/imbuuid-registry/registry.json` in the estate tree; the card
 timelines come from the SELF.OWN delivery chain
 (`selfport/deliveries.jsonl`) and from GitHub creation dates fetched at
@@ -272,7 +283,7 @@ flowchart LR
 * The detail card state was rendered the same way through the
   `?open=itpm.somacosf.com` deep link and read back: the globe sits
   turned to the site, the gold selection ring is on its node, the card
-  shows its name, title, URL, registry grade, and ambient flow, and its
+  shows its name, title, URL, registry grade, and probe rate, and its
   leaderboard row carries the selection tint.
 * A scripted pointer probe (headless Chrome, real mouse events) verified
   the interaction end to end: auto-rotation moves labels before any
