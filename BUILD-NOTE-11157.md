@@ -149,6 +149,14 @@ names the cities still to emit — the thread's shape without extrapolated data.
 - V1/V2 carry no link to /topics/ (their bytes are frozen by the augment-only fence); the
   topic layer is reachable by URL and from this note.
 
-## Live verification (post-deploy)
+## Live verification (post-deploy, 2026-12-08)
 
-Appended in the deploy commit's follow-up, per the 11154 pattern.
+- Deploy commit `90c7155` pushed to `SoMaCoSF/estate-globe` main (GitHub-linked Vercel route).
+- `https://globe.somacosf.com/topics/` → **200**, sha256 `47b3929fb086d744…` == local
+  `topics/index.html` at the shipped commit.
+- `https://globe.somacosf.com/topics/data/assignments.json` → **200**, sha256
+  `20acd2431e737f13…` == local file.
+- V1 live `/` sha256 `4dcba9e89dff3916…` and V2 live `/v2/` sha256 `5409d9397c5771ec…` —
+  both identical to their pre-build values. Augment-only holds on the wire, not just on disk.
+- Render grade: local renders on sha-identical bytes (desktop + phone, read back above);
+  the live page itself was not screenshot from this VM (proxy tunnel), per the standing seam.
