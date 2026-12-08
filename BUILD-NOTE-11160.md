@@ -104,6 +104,17 @@ conformance candidate, not a conformance claim.
   `?cat=fleet` (FLEET chip gold, other regions hidden, URL state correct).
 - Live verification appended below after deploy.
 
+## Live verification (post-deploy, 2026-12-08)
+
+- Deploy commit `3d7616c` pushed to `SoMaCoSF/estate-globe` main (GitHub-linked Vercel route).
+- `https://globe.somacosf.com/github/` → **200**, sha256 `18293c66a4b5f3cd0ad…` == local
+  `github/index.html` at the shipped commit. Live `github/repos.json` parses at **229 repos**.
+- Augment-only on the wire: live `/`, `/v2/`, `/topics/` sha256 are
+  `4dcba9e8…` / `5409d939…` / `47b3929f…` — identical to the pre-build baselines above.
+- Live render was not screenshotted from this VM (proxy tunnel — the standing seam);
+  the render grade rests on the local-HTTP renders of the sha-identical shipped bytes,
+  read back at 1600px, 390px, and `?cat=fleet` before deploy.
+
 ```mermaid
 flowchart LR
   GH[GitHub API<br/>user/repos, authenticated] -->|349 records| BC[build_census.py<br/>ordered rules R1–R7]
