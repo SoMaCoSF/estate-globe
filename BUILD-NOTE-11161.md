@@ -123,6 +123,17 @@ globe's primary control and the panels must stay free to close.
   inline icon link; it was the only failed resource.
 - Live verification appended below after deploy.
 
+## Live verification (2026-12-08, post-deploy)
+
+- Commit `111a616` pushed to `SoMaCoSF/estate-globe` main (the GitHub-linked deploy route).
+- `https://globe.somacosf.com/topics/` — 200, sha256 `9e224c88a60297d0…` **identical to the
+  shipped local file** (second poll; the first still served the 11157 bytes during propagation).
+- `https://globe.somacosf.com/topics/data/scpm.json` — 200, 1,762,829 B live.
+- Neighbours on the wire: `/` sha256 `4dcba9e89dff3916…` and `/v2/` sha256 `5409d9397c5771…` —
+  both unchanged; `/github/` 200. Augment-only holds live.
+- The live page itself was not screenshot from this VM (the standing proxy-tunnel seam);
+  the render grade rests on sha-identical bytes plus the local renders read back above.
+
 ```mermaid
 flowchart LR
   SM["SCPM supply-map build<br/>SOM-DOC-10778 · elements.geojson"] -->|build_scpm.py<br/>asserts counts vs SUMMARY| SJ["topics/data/scpm.json<br/>18,257 points + provenance"]
