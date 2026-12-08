@@ -69,6 +69,17 @@ same links. The view switch at the top returns to V1 in one click; V2 never repl
   VM's Python TLS were re-checked with curl: all 200.
 - V1 byte-identity: pre-build live sha recorded above; post-deploy re-check recorded in
   the ship report for this stamp.
+- **Post-deploy (2026-12-08, deployment `dpl_H4QueGhNRaXfd6MWPSnGTDGYd42T`, READY,
+  commit `1a75684`):** live `/` sha256 =
+  `4dcba9e89dff39162fabc1abb72a8c91bdfa010faa49d732e604e9b8b9ecde32` — **V1 byte-identical
+  before and after.** Live `/v2/` → HTTP 200, sha256 =
+  `5409d9397c5771ecce661c2558bc95458268bbe3cc7c0507aea45bec02400903` — identical to local
+  `v2/index.html`. Live `assets/nodes.js` sha unchanged
+  (`7dafee1b269d3b7deb20ea2dbbb38e42c3ce3a19b75059961c9816c49ac8a7d7`).
+  Render grade: the live bytes are the exact bytes render-verified locally at 1600px and
+  390px; a live-URL screenshot from this VM is blocked by its proxy tunnel
+  (`ERR_TUNNEL_CONNECTION_FAILED`, curl unaffected) — the known VM vantage limit, named
+  here rather than laundered into a "seen live" claim.
 
 ## Seams
 
