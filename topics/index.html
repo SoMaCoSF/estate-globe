@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <title>Estate Globe · Topic Layer — SOMACOSF</title>
-<meta name="description" content="The globe as the UX for the Says signal field: geohex'd topic voxels emitted by x.[city]says.com surfaces, seated by the estate's RustGIS geohex engine on the founder-stated geocentric basis, over toggleable layers — estate nodes, the L3 geohex grid, and the TeleGeography sea cables.">
+<meta name="description" content="The globe as the UX for the Says signal field: geohex'd topic voxels emitted by x.[city]says.com surfaces, seated by the estate's RustGIS geohex engine on the founder-stated geocentric basis, over toggleable layers — estate nodes, the L3 geohex grid, the TeleGeography sea cables, and the DC/SCPM supply-chain map — in a full-screen globe with floating panels and the common nav.">
 <style>
   :root{
     --bg:#04060b; --ink:#dbe4f2; --dim:#8494ad; --faint:#55637c;
-    --gold:#C9A227; --panel:rgba(8,12,22,.92); --line:rgba(132,148,173,.22);
-    --teal:#2ec4a8; --down:#e5484d;
+    --gold:#C9A227; --panel:rgba(8,12,22,.94); --line:rgba(132,148,173,.22);
+    --teal:#2ec4a8; --down:#e5484d; --bar:rgba(5,8,15,.92);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{background:var(--bg)}
@@ -17,36 +18,77 @@
        color:var(--ink);background:
        radial-gradient(1100px 500px at 18% -8%, rgba(38,64,110,.20), transparent 60%),
        radial-gradient(900px 480px at 95% 0%, rgba(24,80,88,.14), transparent 55%), var(--bg);
-       min-height:100%}
+       height:100vh;overflow:hidden}
   a{color:inherit}
-  .wrap{max-width:1340px;margin:0 auto;padding:34px 30px 60px}
-  .eyebrow{font-size:11px;letter-spacing:.34em;color:var(--dim)}
+  #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;z-index:0}
+  #fallback{display:none;position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);z-index:5;
+    max-width:520px;padding:22px;font-size:12px;line-height:1.9;color:var(--dim);
+    border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+  .canvas-note{position:fixed;left:50%;transform:translateX(-50%);bottom:64px;z-index:4;
+    font-size:10px;letter-spacing:.14em;color:var(--faint);pointer-events:none;text-align:center}
+
+  /* ---------- common nav: top bar ---------- */
+  #topbar{position:fixed;top:0;left:0;right:0;z-index:50;height:48px;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);
+    backdrop-filter:blur(6px)}
+  .eyebrow{font-size:10.5px;letter-spacing:.3em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .eyebrow b{color:var(--gold);font-weight:600}
-  h1{font-size:44px;font-weight:200;letter-spacing:.01em;margin-top:10px;color:#f2f6fd;line-height:1.08}
-  h1 small{display:block;font-size:15px;color:var(--dim);letter-spacing:.14em;margin-top:10px;font-weight:400}
-  .lede{margin-top:16px;font-size:13px;line-height:1.8;color:var(--dim);max-width:820px}
-  .lede b{color:var(--ink);font-weight:600}
-  .grade-line{margin-top:14px;font-size:11px;letter-spacing:.1em;color:var(--faint);line-height:2}
-  .grade-line b{color:var(--dim);font-weight:600}
-  .grade-line .warn{color:#d8a03c}
-  .viewswitch{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
-  .viewswitch a{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:3px;
-    font-size:11px;letter-spacing:.22em;text-decoration:none;color:var(--dim);background:rgba(8,12,22,.6)}
+  .viewswitch{display:flex;gap:8px;flex-wrap:nowrap}
+  .viewswitch a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:3px;
+    font-size:10px;letter-spacing:.18em;text-decoration:none;color:var(--dim);background:rgba(8,12,22,.6);white-space:nowrap}
   .viewswitch a.here{border-color:var(--gold);color:var(--gold)}
   .viewswitch a:hover{border-color:var(--gold);color:var(--gold)}
-  .stage{margin-top:26px;display:grid;grid-template-columns:250px 1fr 300px;gap:14px;align-items:stretch}
-  @media (max-width:1080px){.stage{grid-template-columns:1fr}}
-  .side{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:16px}
-  .side h3{font-size:10.5px;letter-spacing:.3em;color:var(--dim);font-weight:600;margin-bottom:12px}
-  .layer-row{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-top:1px solid rgba(132,148,173,.12);cursor:pointer}
-  .layer-row:first-of-type{border-top:none}
-  .layer-row input{margin-top:2px;accent-color:var(--teal)}
-  .layer-row .lname{font-size:12px;color:var(--ink);letter-spacing:.06em}
-  .layer-row .lsub{font-size:10px;color:var(--faint);line-height:1.6;margin-top:2px}
-  .mode-tabs{display:flex;gap:8px;margin:4px 0 12px}
-  .mode-tabs button{flex:1;padding:8px 4px;background:rgba(8,12,22,.6);border:1px solid var(--line);border-radius:3px;
-    color:var(--dim);font:inherit;font-size:10.5px;letter-spacing:.18em;cursor:pointer}
-  .mode-tabs button.on{border-color:var(--teal);color:var(--teal)}
+
+  /* ---------- common nav: bottom control bar ---------- */
+  #bottombar{position:fixed;left:0;right:0;bottom:0;z-index:50;min-height:52px;
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    padding:7px 14px;background:var(--bar);border-top:1px solid var(--line);backdrop-filter:blur(6px)}
+  .bb-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .bb-label{font-size:9.5px;letter-spacing:.26em;color:var(--faint);margin-right:2px}
+  .ltog{padding:6px 10px;border:1px solid var(--line);border-radius:20px;font:inherit;
+    font-size:10px;letter-spacing:.08em;color:var(--faint);background:none;cursor:pointer;white-space:nowrap}
+  .ltog .n{color:var(--teal)}
+  .ltog[aria-pressed="true"]{color:var(--ink);border-color:var(--teal)}
+  .ltog:hover{border-color:var(--teal)}
+  .mtog{padding:6px 12px;border:1px solid var(--line);border-radius:3px;font:inherit;
+    font-size:10px;letter-spacing:.16em;color:var(--dim);background:none;cursor:pointer;white-space:nowrap}
+  .mtog.on{border-color:var(--gold);color:var(--gold)}
+  .bbtn{padding:6px 12px;border:1px solid var(--line);border-radius:3px;font:inherit;
+    font-size:10px;letter-spacing:.16em;color:var(--dim);background:none;cursor:pointer;white-space:nowrap}
+  .bbtn:hover{border-color:var(--gold);color:var(--gold)}
+  .bbtn.on{border-color:var(--gold);color:var(--gold)}
+  #shellRead{font-size:9.5px;letter-spacing:.14em;color:var(--faint);line-height:1.7;margin-left:auto;text-align:right}
+
+  /* ---------- floating panels ---------- */
+  .panel{position:fixed;top:60px;bottom:64px;z-index:40;width:308px;max-width:calc(100vw - 24px);
+    display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;background:var(--panel);
+    box-shadow:0 14px 44px rgba(0,0,0,.55);backdrop-filter:blur(8px)}
+  .panel[data-side="left"]{left:12px}
+  .panel[data-side="right"]{right:12px}
+  .panel.free{bottom:auto;max-height:calc(100vh - 140px)}
+  .phead{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:10px 12px;border-bottom:1px solid var(--line);cursor:grab;user-select:none;touch-action:none}
+  .phead:active{cursor:grabbing}
+  .ptitle{font-size:10.5px;letter-spacing:.3em;color:var(--dim);font-weight:600}
+  .pbtns{display:flex;gap:6px}
+  .pbtns button{width:24px;height:24px;border:1px solid var(--line);border-radius:3px;background:none;
+    color:var(--dim);font:inherit;font-size:12px;line-height:1;cursor:pointer}
+  .pbtns button:hover{border-color:var(--gold);color:var(--gold)}
+  .pbody{overflow-y:auto;padding:14px 16px 16px;scrollbar-width:thin}
+  .pbody h3{font-size:10.5px;letter-spacing:.3em;color:var(--dim);font-weight:600;margin:18px 0 10px}
+  .pbody h3:first-child{margin-top:0}
+  .pbody h1{font-size:21px;font-weight:200;line-height:1.25;color:#f2f6fd}
+  .pbody h1 small{display:block;font-size:10.5px;color:var(--dim);letter-spacing:.12em;margin-top:8px;font-weight:400;line-height:1.7}
+  .lede{font-size:11.5px;line-height:1.8;color:var(--dim);margin-top:10px}
+  .lede b{color:var(--ink);font-weight:600}
+  .grade-line{font-size:10px;letter-spacing:.06em;color:var(--faint);line-height:1.9;margin-top:10px}
+  .grade-line b{color:var(--dim);font-weight:600}
+  .grade-line .warn{color:#d8a03c}
+  .layer-desc{padding:7px 0;border-top:1px solid rgba(132,148,173,.12)}
+  .layer-desc:first-of-type{border-top:none}
+  .layer-desc .lname{font-size:11.5px;color:var(--ink);letter-spacing:.06em}
+  .layer-desc .lsub{font-size:10px;color:var(--faint);line-height:1.6;margin-top:2px}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
   .chip{padding:6px 9px;border:1px solid var(--line);border-radius:20px;font-size:10.5px;color:var(--dim);cursor:pointer;background:none;font:inherit;letter-spacing:.04em}
   .chip.on{border-color:var(--teal);color:var(--ink)}
@@ -54,152 +96,208 @@
   .chip.absent{opacity:.55}
   select{width:100%;background:#0a0f1c;color:var(--ink);border:1px solid var(--line);border-radius:3px;
     font:inherit;font-size:11px;padding:8px}
-  .canvasbox{position:relative;border:1px solid var(--line);border-radius:8px;background:rgba(5,8,15,.72);min-height:560px;overflow:hidden}
-  #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-  .canvas-note{position:absolute;left:12px;bottom:10px;font-size:10px;letter-spacing:.12em;color:var(--faint);line-height:1.8;pointer-events:none}
-  .card h3{font-size:10.5px;letter-spacing:.3em;color:var(--dim);font-weight:600;margin-bottom:10px}
+  .note{font-size:10px;color:var(--faint);line-height:1.7;margin-top:10px}
+  .legend{font-size:9.5px;letter-spacing:.1em;color:var(--faint);line-height:2}
+  .legend b{color:var(--dim);font-weight:600}
+  .ptab{position:fixed;top:76px;z-index:41;display:none;padding:12px 5px;
+    border:1px solid var(--line);background:var(--panel);color:var(--dim);
+    font-size:9.5px;letter-spacing:.26em;writing-mode:vertical-rl;cursor:pointer;border-radius:0 4px 4px 0}
+  .ptab[data-side="right"]{border-radius:4px 0 0 4px}
+  .ptab:hover{color:var(--gold);border-color:var(--gold)}
+  .ptab.show{display:block}
+
+  /* selection card (right panel body) */
   .card .ttl{font-size:14.5px;line-height:1.55;color:#f2f6fd}
   .card .gloss{font-size:11.5px;line-height:1.75;color:var(--dim);margin-top:8px}
-  .card .kv{font-size:10.5px;line-height:2;color:var(--faint);margin-top:10px}
+  .card .kv{font-size:10.5px;line-height:2;color:var(--faint);margin-top:10px;word-break:break-word}
   .card .kv b{color:var(--dim);font-weight:600}
   .card .src{display:inline-block;margin-top:12px;font-size:11px;letter-spacing:.14em;color:var(--gold);text-decoration:none;border:1px solid rgba(201,162,39,.5);padding:7px 12px;border-radius:3px}
   .card .heatbar{height:5px;background:rgba(132,148,173,.18);border-radius:3px;margin-top:6px}
   .card .heatbar i{display:block;height:100%;background:var(--teal);border-radius:3px}
-  .legend{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;font-size:10px;letter-spacing:.12em;color:var(--faint);line-height:1.9}
-  .legend b{color:var(--dim);font-weight:600}
-  .below{margin-top:44px}
-  .below h2{font-size:13px;letter-spacing:.3em;color:var(--ink);font-weight:600;margin-bottom:6px}
-  .below p{font-size:11.5px;line-height:1.9;color:var(--dim);max-width:900px}
-  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:11px}
+
+  /* ---------- tables sheet ---------- */
+  .sheet{position:fixed;left:24px;right:24px;bottom:64px;z-index:30;max-height:76vh;overflow-y:auto;
+    border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:20px 22px;
+    box-shadow:0 14px 44px rgba(0,0,0,.55);display:none;scrollbar-width:thin}
+  .sheet.open{display:block}
+  .sheet h2{font-size:12.5px;letter-spacing:.3em;color:var(--ink);font-weight:600;margin:26px 0 6px}
+  .sheet h2:first-child{margin-top:0}
+  .sheet p{font-size:11.5px;line-height:1.9;color:var(--dim);max-width:980px}
+  .sheet .closex{float:right}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:11px}
   th{font-size:10px;letter-spacing:.2em;color:var(--faint);text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);font-weight:600}
   td{padding:7px 8px;border-bottom:1px solid rgba(132,148,173,.1);color:var(--dim);line-height:1.6;vertical-align:top}
   td.t{color:var(--ink)}
   .scrollx{overflow-x:auto}
-  .foot{margin-top:40px;font-size:10.5px;color:var(--faint);line-height:2;letter-spacing:.06em}
+  .foot{margin-top:26px;font-size:10.5px;color:var(--faint);line-height:2;letter-spacing:.06em}
   .foot b{color:var(--dim)}
-  #fallback{display:none;padding:22px;font-size:12px;line-height:1.9;color:var(--dim)}
+
+  @media (max-width:760px){
+    #topbar{flex-wrap:wrap;height:auto;padding:6px 8px;row-gap:6px}
+    .eyebrow{font-size:9px;letter-spacing:.16em}
+    .viewswitch{overflow-x:auto;max-width:100%;scrollbar-width:none}
+    .viewswitch a{padding:6px 9px}
+    .panel{top:118px;bottom:auto;left:8px;right:8px;width:auto;max-height:42vh}
+    .panel[data-side="left"],.panel[data-side="right"]{left:8px;right:8px}
+    .ptab{top:118px}
+    .sheet{left:8px;right:8px;top:118px;bottom:auto;max-height:58vh}
+    #shellRead{display:none}
+    .canvas-note{display:none}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="eyebrow">SOMACOSF · ESTATE GLOBE · <b>TOPIC LAYER</b> · SOM-DOC-11157</div>
-  <h1>The Says signal field, on the globe.
-    <small>TOPIC VOXELS FROM x.[city]says.com · SEATED BY RUSTGIS-GEOHEX · LAYERED OVER THE ESTATE</small>
-  </h1>
-  <p class="lede">Each <b>x.[city]says.com</b> surface emits its city's topics as signal voxels. This view is
-  where they land: <b>hex prisms on geocentric geohex cells</b>, height and glow from harvested heat, over a globe
-  built as <b>toggleable layers</b> — base geography, the estate's nodes, the geohex grid, the topic field, and the
-  submarine cables. Two readings: <b>by city</b> (a city's field) and <b>by topic</b> (a thread followed across cities).
-  Every voxel's card carries its gloss, its heat and the basis for it, its cell address, and its source.</p>
-  <p class="grade-line" id="dataline">DATA — loading…</p>
-  <p class="grade-line">GEOHEX ANCHOR — <b>FOUNDER-STATED GEOCENTRIC</b>: the anchor is Earth's center (0,0,0) in the
-  Earth-centered frame; a cell is the centerpoint of the normal for its vector, and its position is where that normal
-  pierces its shell. Pins awaiting the founder's word: <b>frame = WGS84 ECEF</b> · <b>normal = geocentric direction</b> ·
-  <b>base-size / subdivision level</b>. <span class="warn">Zero canonical cells are minted — every cell here is a
-  derivation for display, reproducible from the rustgis-geohex tool.</span></p>
+<canvas id="gl"></canvas>
+<div id="fallback">WEBGL UNAVAILABLE IN THIS BROWSER — the scene cannot render here. Open INDEX + TABLES in the bottom bar: the full topic index and shell table carry the same data in static form.</div>
+<div class="canvas-note" id="canvasNote">DRAG TO TURN · CLICK A VOXEL, NODE OR SCPM POINT</div>
 
-  <div class="viewswitch">
-    <a href="/">◉ GLOBE V1 — THE TURNING EARTH</a>
-    <a href="/v2/">▦ GLOBE V2 — SCHEMATIC</a>
-    <a class="here" href="/topics/">⬢ TOPIC LAYER (YOU ARE HERE)</a>
-  </div>
+<header id="topbar">
+  <div class="eyebrow">SOMACOSF · ESTATE GLOBE · <b>TOPIC LAYER</b> · SOM-DOC-11157 · PANELS + SCPM 11161</div>
+  <nav class="viewswitch">
+    <a href="/">◉ GLOBE V1</a>
+    <a href="/v2/">▦ GLOBE V2</a>
+    <a class="here" href="/topics/">⬢ TOPIC LAYER</a>
+    <a href="/github/">⌥ GITHUB</a>
+  </nav>
+</header>
 
-  <div class="stage">
-    <div class="side">
-      <h3>LAYERS</h3>
-      <label class="layer-row"><input type="checkbox" data-layer="base" checked><span><span class="lname">BASE GEOGRAPHY</span><div class="lsub">The dotted earth and atmosphere — the substrate every other layer sits on.</div></span></label>
-      <label class="layer-row"><input type="checkbox" data-layer="nodes" checked><span><span class="lname">ESTATE NODES</span><div class="lsub">The 46 registry nodes from the same probe record V1 and V2 read. Click one for its dossier line.</div></span></label>
-      <label class="layer-row"><input type="checkbox" data-layer="geohex" checked><span><span class="lname">GEOHEX GRID</span><div class="lsub" id="gridsub">L3 lattice (642 cells, 12 pentagons) on Shell 0 — Surface (WGS84 ellipsoid). Emitted by rustgis-geohex; the page does no tiling math.</div></span></label>
-      <label class="layer-row"><input type="checkbox" data-layer="topics" checked><span><span class="lname">TOPIC VOXELS</span><div class="lsub" id="topicsub">Signal voxels on L6 cells, clustered on each emitting city's normal. Height = heat.</div></span></label>
-      <label class="layer-row"><input type="checkbox" data-layer="cables"><span><span class="lname">SEA CABLES</span><div class="lsub">734 submarine cables + 1,930 landing points. © TeleGeography — submarinecablemap.com, CC BY-NC-SA 3.0.</div></span></label>
-      <h3 style="margin-top:20px">READING MODE</h3>
-      <div class="mode-tabs">
-        <button id="modeCity" class="on">BY CITY</button>
-        <button id="modeTopic">BY TOPIC</button>
-      </div>
-      <div id="cityBox">
-        <div class="chips" id="cityChips"></div>
-        <p class="lsub" style="font-size:10px;color:var(--faint);line-height:1.7;margin-top:10px" id="cityNote"></p>
-      </div>
-      <div id="topicBox" style="display:none">
-        <select id="topicSel"></select>
-        <p style="font-size:10px;color:var(--faint);line-height:1.7;margin-top:10px" id="topicNote"></p>
-      </div>
+<aside class="panel" id="panelControls" data-side="left">
+  <div class="phead"><span class="ptitle">CONTROLS</span>
+    <span class="pbtns"><button data-act="dock" title="Snap to the other edge">⇋</button><button data-act="collapse" title="Shrink to a tab">–</button></span></div>
+  <div class="pbody">
+    <h1>The Says signal field, on the globe.
+      <small>TOPIC VOXELS FROM x.[city]says.com · SEATED BY RUSTGIS-GEOHEX · LAYERED OVER THE ESTATE</small>
+    </h1>
+    <p class="lede">Each <b>x.[city]says.com</b> surface emits its city's topics as signal voxels. This view is
+    where they land: <b>hex prisms on geocentric geohex cells</b>, height and glow from harvested heat, over a globe
+    built as <b>toggleable layers</b> — base geography, the estate's nodes, the geohex grid, the topic field, the
+    submarine cables, and the <b>DC/SCPM supply-chain map</b>. Two readings: <b>by city</b> (a city's field) and
+    <b>by topic</b> (a thread followed across cities). Panels float: drag a header to move a panel, ⇋ snaps it to
+    the other edge, – shrinks it to a tab.</p>
+    <p class="grade-line" id="dataline">DATA — loading…</p>
+    <p class="grade-line">GEOHEX ANCHOR — <b>FOUNDER-STATED GEOCENTRIC</b>: the anchor is Earth's center (0,0,0) in the
+    Earth-centered frame; a cell is the centerpoint of the normal for its vector, and its position is where that normal
+    pierces its shell. Pins awaiting the founder's word: <b>frame = WGS84 ECEF</b> · <b>normal = geocentric direction</b> ·
+    <b>base-size / subdivision level</b>. <span class="warn">Zero canonical cells are minted — every cell here is a
+    derivation for display, reproducible from the rustgis-geohex tool.</span></p>
+
+    <h3>READING — <span id="modeName">BY CITY</span></h3>
+    <div id="cityBox">
+      <div class="chips" id="cityChips"></div>
+      <p class="note" id="cityNote"></p>
+    </div>
+    <div id="topicBox" style="display:none">
+      <select id="topicSel"></select>
+      <p class="note" id="topicNote"></p>
     </div>
 
-    <div class="canvasbox">
-      <canvas id="gl"></canvas>
-      <div id="fallback">WEBGL UNAVAILABLE IN THIS BROWSER — the scene cannot render here. The full topic index and shell table below carry the same data in static form.</div>
-      <div class="canvas-note" id="canvasNote">DRAG TO TURN · CLICK A VOXEL OR NODE</div>
-    </div>
+    <h3>LAYERS — WHAT EACH STRATUM IS</h3>
+    <div class="layer-desc"><span class="lname">BASE GEOGRAPHY</span><div class="lsub">The dotted earth and atmosphere — the substrate every other layer sits on.</div></div>
+    <div class="layer-desc"><span class="lname">ESTATE NODES</span><div class="lsub">The 46 registry nodes from the same probe record V1 and V2 read. Click one for its dossier line.</div></div>
+    <div class="layer-desc"><span class="lname">GEOHEX GRID</span><div class="lsub" id="gridsub">L3 lattice (642 cells, 12 pentagons) on Shell 0 — Surface (WGS84 ellipsoid). Emitted by rustgis-geohex; the page does no tiling math.</div></div>
+    <div class="layer-desc"><span class="lname">TOPIC VOXELS</span><div class="lsub" id="topicsub">Signal voxels on L6 cells, clustered on each emitting city's normal. Height = heat.</div></div>
+    <div class="layer-desc"><span class="lname">SEA CABLES</span><div class="lsub">734 submarine cables + 1,930 landing points. © TeleGeography — submarinecablemap.com, CC BY-NC-SA 3.0.</div></div>
+    <div class="layer-desc"><span class="lname">DC / SCPM</span><div class="lsub" id="scpmsub">The estate's datacenter supply-chain map (SCPM build, SOM-DOC-10778): located registry records — datacenters, power plants, cable landings, water rights — seated at their recorded geography, each carrying its source GeoHex cell. Loading…</div></div>
 
-    <div class="side card" id="card">
-      <h3>SELECTION</h3>
-      <div class="ttl">Nothing selected yet.</div>
-      <div class="gloss">Click a topic voxel over New York, or any estate node. The card shows what the record carries — nothing is padded.</div>
-    </div>
-  </div>
-
-  <div class="legend">
-    <span><b>VOXEL HEIGHT / GLOW</b> — harvested heat (a graded reading; basis on the card)</span>
-    <span><b>GRID COLOR</b> — shell band of L3 (teal)</span>
-    <span><b>GOLD</b> — selected / live only</span>
-    <span><b>CABLES</b> — © TeleGeography, CC BY-NC-SA 3.0</span>
-  </div>
-
-  <div class="below">
-    <h2>TOPIC INDEX — EVERY EMITTED VOXEL</h2>
-    <p id="indexNote">Loading the emission…</p>
-    <div class="scrollx"><table id="topicTable">
-      <thead><tr><th>HEAT</th><th>TOPIC</th><th>PLACE</th><th>CELL (face · q · r · layer)</th><th>SOURCE</th></tr></thead>
-      <tbody></tbody>
-    </table></div>
-  </div>
-
-  <div class="below">
-    <h2>THE SHELL TABLE — THE LAYER AXIS, ABSORBED AND CITED</h2>
-    <p>Shell 0 <b style="color:var(--ink)">is</b> Earth's surface — the WGS84 ellipsoid; terrain is data, not datum.
-    Negative shells descend through USGS structure; positive shells rise through the NOAA/NASA atmosphere, the FAI
-    Kármán line, and the NASA/IADC orbital regimes to the ITU GEO arc. Where no agency gives fine structure, the table
-    extends by a stated rule and the row says ESTATE EXTENSION in its source. The grid and voxels on this page sit on
-    shell 0; voxel height reaches into shell +1 (Troposphere) by display scaling, stated here so the picture never
-    outruns the math.</p>
-    <div class="scrollx"><table id="shellTable">
-      <thead><tr><th>SHELL</th><th>NAME</th><th>LOWER (km)</th><th>UPPER (km)</th><th>SOURCE</th></tr></thead>
-      <tbody></tbody>
-    </table></div>
-  </div>
-
-  <div class="below">
-    <h2>COMPONENTS — EVERY PIECE AN ESTATE PIECE</h2>
-    <p>
-    <b style="color:var(--ink)">rustgis-geohex</b> (RustGIS line, beside rustgis-sprite) — the tiling engine: geocentric
-    lattice, cell corners, and topic seating are computed by the tool and emitted as data; this page performs no tiling
-    math of its own. · <b style="color:var(--ink)">The emission</b> — x.newyorksays.com's topics.json
-    (somaco.signal-voxels/1, SOM-DOC-11156), consumed as published. · <b style="color:var(--ink)">Estate nodes</b> —
-    assets/nodes.js, the shared probe record of 2026-12-07T04:35:21Z that V1 and V2 also read; no second probe exists. ·
-    <b style="color:var(--ink)">Sea cables</b> — TeleGeography Submarine Cable Map (public API, fetched 2026-12-08),
-    CC BY-NC-SA 3.0, coordinates rounded to 2dp as a display adaptation under ShareAlike. ·
-    <b style="color:var(--ink)">three.js r160</b> — the estate's vendored chunked build, the same one V1 loads. ·
-    Voxel instancing follows the surveyed pattern (one InstancedMesh, per-instance color, instanceId picking —
-    cf. VoxForge's 16,384-voxel benchmark and the thunderclawai hex-grid plan, credited in the build note).
+    <h3>LEGEND</h3>
+    <p class="legend">
+      <b>VOXEL HEIGHT / GLOW</b> — harvested heat (a graded reading; basis on the card)<br>
+      <b>GRID COLOR</b> — shell band of L3 (teal)<br>
+      <b>SCPM POINTS</b> — <span style="color:#f2a65a">■</span> datacenter · <span style="color:#b8c7e8">■</span> power · <span style="color:#63d6c4">■</span> cable landing · <span style="color:#5aa2ff">■</span> water right<br>
+      <b>GOLD</b> — selected / live only<br>
+      <b>CABLES</b> — © TeleGeography, CC BY-NC-SA 3.0
     </p>
   </div>
+</aside>
+<div class="ptab" id="tabControls" data-side="left">CONTROLS</div>
+
+<aside class="panel" id="panelCard" data-side="right">
+  <div class="phead"><span class="ptitle">SELECTION</span>
+    <span class="pbtns"><button data-act="dock" title="Snap to the other edge">⇋</button><button data-act="collapse" title="Shrink to a tab">–</button></span></div>
+  <div class="pbody card" id="card">
+    <div class="ttl">Nothing selected yet.</div>
+    <div class="gloss">Click a topic voxel over New York, an estate node, or — with the DC/SCPM layer on — any supply-chain point. The card shows what the record carries — nothing is padded.</div>
+  </div>
+</aside>
+<div class="ptab" id="tabCard" data-side="right">SELECTION</div>
+
+<section class="sheet" id="panelSheet">
+  <button class="bbtn closex" id="sheetClose">CLOSE ✕</button>
+  <h2>TOPIC INDEX — EVERY EMITTED VOXEL</h2>
+  <p id="indexNote">Loading the emission…</p>
+  <div class="scrollx"><table id="topicTable">
+    <thead><tr><th>HEAT</th><th>TOPIC</th><th>PLACE</th><th>CELL (face · q · r · layer)</th><th>SOURCE</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+
+  <h2>THE SHELL TABLE — THE LAYER AXIS, ABSORBED AND CITED</h2>
+  <p>Shell 0 <b style="color:var(--ink)">is</b> Earth's surface — the WGS84 ellipsoid; terrain is data, not datum.
+  Negative shells descend through USGS structure; positive shells rise through the NOAA/NASA atmosphere, the FAI
+  Kármán line, and the NASA/IADC orbital regimes to the ITU GEO arc. Where no agency gives fine structure, the table
+  extends by a stated rule and the row says ESTATE EXTENSION in its source. The grid and voxels on this page sit on
+  shell 0; voxel height reaches into shell +1 (Troposphere) by display scaling, stated here so the picture never
+  outruns the math.</p>
+  <div class="scrollx"><table id="shellTable">
+    <thead><tr><th>SHELL</th><th>NAME</th><th>LOWER (km)</th><th>UPPER (km)</th><th>SOURCE</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+
+  <h2>COMPONENTS — EVERY PIECE AN ESTATE PIECE</h2>
+  <p>
+  <b style="color:var(--ink)">rustgis-geohex</b> (RustGIS line, beside rustgis-sprite) — the tiling engine: geocentric
+  lattice, cell corners, and topic seating are computed by the tool and emitted as data; this page performs no tiling
+  math of its own. · <b style="color:var(--ink)">The emission</b> — x.newyorksays.com's topics.json
+  (somaco.signal-voxels/1, SOM-DOC-11156), consumed as published. · <b style="color:var(--ink)">Estate nodes</b> —
+  assets/nodes.js, the shared probe record of 2026-12-07T04:35:21Z that V1 and V2 also read; no second probe exists. ·
+  <b style="color:var(--ink)">Sea cables</b> — TeleGeography Submarine Cable Map (public API, fetched 2026-12-08),
+  CC BY-NC-SA 3.0, coordinates rounded to 2dp as a display adaptation under ShareAlike. ·
+  <b style="color:var(--ink)">DC / SCPM</b> — the estate supply-map build (SOM-DOC-10778): 20,198 registry elements,
+  of which the 18,257 located point records are extracted to data/scpm.json by topics/build_scpm.py with provenance;
+  the build's 1,941 cable routes are not double-drawn (the cables stratum above is TeleGeography's). ·
+  <b style="color:var(--ink)">three.js r160</b> — the estate's vendored chunked build, the same one V1 loads. ·
+  Voxel instancing follows the surveyed pattern (one InstancedMesh, per-instance color, instanceId picking —
+  cf. VoxForge's 16,384-voxel benchmark and the thunderclawai hex-grid plan, credited in the build note).
+  </p>
 
   <p class="foot" id="footline">
     <b>SEAMS, ON THE FACE:</b> one city emits today — the other nine Says cities are named as not-yet-emitting wherever
     they appear; nothing multi-city is drawn from single-city data. L6 lattice grain is ~100 km: a topic's cell is the
     lattice cell its city's normal claims, not a survey of the topic's place (the place rides the card as data).
     Heat is a graded reading by the emitter's stated method, not a measured platform metric.
+    SCPM records carry no per-record evidence grade in their source build; they render at source standing —
+    registry elements, payload frozen 2026-09-17 / 2026-10-01 — and the card says so on every record.
+    SCPM corpora without geography (the permit firehose, the DC BOM company atlas) are not seated and not drawn.
   </p>
-</div>
+</section>
 
-<script src="../assets/nodes.js"></script>
+<footer id="bottombar">
+  <div class="bb-group"><span class="bb-label">LAYERS</span>
+    <button class="ltog" data-layer="base" aria-pressed="true">BASE</button>
+    <button class="ltog" data-layer="nodes" aria-pressed="true">NODES</button>
+    <button class="ltog" data-layer="geohex" aria-pressed="true">GEOHEX</button>
+    <button class="ltog" data-layer="topics" aria-pressed="true">TOPICS</button>
+    <button class="ltog" data-layer="cables" aria-pressed="false">CABLES</button>
+    <button class="ltog" data-layer="scpm" aria-pressed="false">DC/SCPM <span class="n" id="scpmCount"></span></button>
+  </div>
+  <div class="bb-group"><span class="bb-label">READING</span>
+    <button class="mtog on" id="modeCity">BY CITY</button>
+    <button class="mtog" id="modeTopic">BY TOPIC</button>
+  </div>
+  <div class="bb-group">
+    <button class="bbtn" id="spinBtn">SPIN ❚❚</button>
+    <button class="bbtn" id="resetBtn">RESET VIEW</button>
+    <button class="bbtn" id="sheetBtn">INDEX + TABLES</button>
+  </div>
+  <div id="shellRead">SHELL 0 · SURFACE — WGS84 ELLIPSOID<br>GRID L3 · SEATING L6 · CELLS ARE DERIVATIONS</div>
+</footer>
+
+<script src="/assets/nodes.js"></script>
 <script>
 (async function(){
   const $ = s => document.querySelector(s);
-  const state = { layers:{base:true,nodes:true,geohex:true,topics:true,cables:false},
-                  mode:'city', city:'newyork', topic:null };
+  const state = { layers:{base:true,nodes:true,geohex:true,topics:true,cables:false,scpm:false},
+                  mode:'city', city:'newyork', topic:null,
+                  panels:{ controls:{side:'left', open:true}, card:{side:'right', open:true}, sheet:{open:false} } };
   // ---- URL state ----
   try{
     const u = new URL(location.href);
@@ -207,18 +305,76 @@
     if(u.searchParams.get('mode')) state.mode = u.searchParams.get('mode');
     if(u.searchParams.get('city')) state.city = u.searchParams.get('city');
     if(u.searchParams.get('topic')) state.topic = u.searchParams.get('topic');
+    const P = u.searchParams.get('panels');
+    if(P) for(const part of P.split(',')){
+      const m = part.match(/^(\w+)(?::(left|right))?(?::(open|shut))?$/);
+      if(m && state.panels[m[1]]){ if(m[2]) state.panels[m[1]].side = m[2]; if(m[3]) state.panels[m[1]].open = (m[3]==='open'); }
+    }
   }catch(e){}
+  const phoneDefault = matchMedia('(max-width: 760px)').matches && !new URL(location.href).searchParams.get('panels');
+  if(phoneDefault){
+    state.panels.controls.open = false; state.panels.card.open = false;
+  }
+  let booted = false; // the initial fly-to populates the card; on phoneDefault it must not pop the sheet open over the globe
   function pushURL(){
     const on = Object.keys(state.layers).filter(k=>state.layers[k]).join(',');
-    const q = `?layers=${on}&mode=${state.mode}` + (state.mode==='city' ? `&city=${state.city}` : (state.topic?`&topic=${encodeURIComponent(state.topic)}`:''));
+    const pn = Object.entries(state.panels).map(([k,v]) =>
+      k==='sheet' ? `sheet:${v.open?'open':'shut'}` : `${k}:${v.side}:${v.open?'open':'shut'}`).join(',');
+    const q = `?layers=${on}&mode=${state.mode}` + (state.mode==='city' ? `&city=${state.city}` : (state.topic?`&topic=${encodeURIComponent(state.topic)}`:''))
+      + `&panels=${pn}`;
     history.replaceState(null,'',q);
   }
 
-  const [grid, assign, shells, cables] = await Promise.all([
-    fetch('data/grid.json').then(r=>r.json()),
-    fetch('data/assignments.json').then(r=>r.json()),
-    fetch('data/shells.json').then(r=>r.json()),
-    fetch('data/cables.json').then(r=>r.json()),
+  // ---- floating panels: dock / collapse / drag-snap ----
+  const panelEls = { controls: $('#panelControls'), card: $('#panelCard') };
+  const tabEls = { controls: $('#tabControls'), card: $('#tabCard') };
+  function applyPanels(){
+    for(const k of Object.keys(panelEls)){
+      const p = panelEls[k], st = state.panels[k];
+      p.dataset.side = st.side; p.style.display = st.open ? '' : 'none';
+      const t = tabEls[k]; t.dataset.side = st.side; t.classList.toggle('show', !st.open);
+      t.style.left = st.side==='left' ? '0' : ''; t.style.right = st.side==='right' ? '0' : '';
+    }
+    $('#panelSheet').classList.toggle('open', state.panels.sheet.open);
+    $('#sheetBtn').classList.toggle('on', state.panels.sheet.open);
+  }
+  for(const k of Object.keys(panelEls)){
+    const p = panelEls[k];
+    p.querySelector('[data-act="collapse"]').onclick = ()=>{ state.panels[k].open = false; applyPanels(); pushURL(); };
+    p.querySelector('[data-act="dock"]').onclick = ()=>{
+      state.panels[k].side = state.panels[k].side==='left' ? 'right' : 'left';
+      p.classList.remove('free'); p.style.left=''; p.style.top='';
+      applyPanels(); pushURL();
+    };
+    tabEls[k].onclick = ()=>{ state.panels[k].open = true; applyPanels(); pushURL(); };
+    // drag by header; release snaps to the nearest edge
+    const head = p.querySelector('.phead');
+    head.addEventListener('pointerdown', e=>{
+      if(e.target.closest('button')) return;
+      const r = p.getBoundingClientRect();
+      const ox = e.clientX - r.left, oy = e.clientY - r.top;
+      p.classList.add('free'); p.style.left = r.left+'px'; p.style.top = r.top+'px'; p.style.right=''; p.style.width = r.width+'px';
+      const move = ev=>{ p.style.left = Math.max(0, Math.min(innerWidth-60, ev.clientX-ox))+'px';
+                         p.style.top = Math.max(52, Math.min(innerHeight-120, ev.clientY-oy))+'px'; };
+      const up = ev=>{
+        removeEventListener('pointermove', move); removeEventListener('pointerup', up);
+        state.panels[k].side = (ev.clientX < innerWidth/2) ? 'left' : 'right';
+        p.classList.remove('free'); p.style.left=''; p.style.top=''; p.style.right=''; p.style.width='';
+        applyPanels(); pushURL();
+      };
+      addEventListener('pointermove', move); addEventListener('pointerup', up);
+    });
+  }
+  $('#sheetBtn').onclick = ()=>{ state.panels.sheet.open = !state.panels.sheet.open; applyPanels(); pushURL(); };
+  $('#sheetClose').onclick = ()=>{ state.panels.sheet.open = false; applyPanels(); pushURL(); };
+  addEventListener('keydown', e=>{ if(e.key==='Escape' && state.panels.sheet.open){ state.panels.sheet.open=false; applyPanels(); pushURL(); } });
+
+  const [grid, assign, shells, cables, scpm] = await Promise.all([
+    fetch('/topics/data/grid.json').then(r=>r.json()),
+    fetch('/topics/data/assignments.json').then(r=>r.json()),
+    fetch('/topics/data/shells.json').then(r=>r.json()),
+    fetch('/topics/data/cables.json').then(r=>r.json()),
+    fetch('/topics/data/scpm.json').then(r=>r.json()),
   ]);
   const CITIES = [
     ['sonoma','Sonoma',38.2919,-122.458],['austin','Austin',30.2672,-97.7431],
@@ -235,7 +391,10 @@
     `DATA — <b>topics emitted ${assign.source_emitted_at||'—'}</b> by x.newyorksays.com (SOM-DOC-11156)` +
     (assign.source_fixture ? ' · <span class="warn">CONTRACT FIXTURE — NOT HARVESTED SIGNAL</span>' : '') +
     ` · <b>estate probe of record ${probe.probed_at||'—'}</b> (${probe.sites||46} sites, the record V1/V2 read)` +
-    ` · <b>cables</b> TeleGeography, fetched 2026-12-08 · <b>grid + seating</b> rustgis-geohex (grid L${grid.level}: ${grid.cell_count} cells · seating L${assign.level}: ${assign.direction_count.toLocaleString()} directions)`;
+    ` · <b>cables</b> TeleGeography, fetched 2026-12-08 · <b>grid + seating</b> rustgis-geohex (grid L${grid.level}: ${grid.cell_count} cells · seating L${assign.level}: ${assign.direction_count.toLocaleString()} directions)` +
+    ` · <b>DC/SCPM</b> ${scpm.counts.total.toLocaleString()} located records extracted ${scpm.source.extracted_at} (build SOM-DOC-10778)`;
+  $('#scpmCount').textContent = scpm.counts.total.toLocaleString();
+  $('#scpmsub').textContent = `The estate's datacenter supply-chain map (SCPM build, SOM-DOC-10778): ${scpm.counts.total.toLocaleString()} located registry records — ${scpm.counts.dc.toLocaleString()} datacenters · ${scpm.counts.power.toLocaleString()} power plants · ${scpm.counts.landing.toLocaleString()} cable landings · ${scpm.counts.water.toLocaleString()} water rights — seated at their recorded geography, each carrying its source GeoHex cell (gh7). Records carry no per-record evidence grade in the source; they render at source standing, payload frozen 2026-09-17 / 2026-10-01.`;
 
   // ---- static tables (also the no-WebGL fallback) ----
   const tb = $('#topicTable tbody');
@@ -284,6 +443,7 @@
   function syncModeUI(){
     $('#modeCity').classList.toggle('on', state.mode==='city');
     $('#modeTopic').classList.toggle('on', state.mode==='topic');
+    $('#modeName').textContent = state.mode==='city' ? 'BY CITY' : 'BY TOPIC';
     $('#cityBox').style.display = state.mode==='city' ? '' : 'none';
     $('#topicBox').style.display = state.mode==='topic' ? '' : 'none';
     for(const b of chips.children) b.classList.toggle('on', b.dataset.city===state.city);
@@ -297,15 +457,16 @@
   let THREE;
   try{
     const parts = [];
-    for(let i=0;i<9;i++){ const r = await fetch('../vendor/three.part'+i); parts.push(await r.blob()); }
+    for(let i=0;i<9;i++){ const r = await fetch('/vendor/three.part'+i); parts.push(await r.blob()); }
     THREE = await import(URL.createObjectURL(new Blob(parts,{type:'text/javascript'})));
-  }catch(e){ $('#fallback').style.display='block'; return; }
+  }catch(e){ $('#fallback').style.display='block'; applyPanels(); return; }
 
   const canvas = $('#gl');
   let renderer;
-  try{ renderer = new THREE.WebGLRenderer({canvas, antialias:true}); }
-  catch(e){ $('#fallback').style.display='block'; return; }
+  try{ renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); }
+  catch(e){ $('#fallback').style.display='block'; applyPanels(); return; }
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 300);
   camera.position.set(0, 0, 9.2);
@@ -428,13 +589,40 @@
     gCables.add(new THREE.Points(g2, new THREE.PointsMaterial({color:0x7fd4e8, size:1.6, sizeAttenuation:false, transparent:true, opacity:0.8})));
   }
 
-  const groups = {base:gBase, nodes:gNodes, geohex:gHex, topics:gTopics, cables:gCables};
+  // DC/SCPM — located supply-chain records, one Points cloud per kind (SOM-DOC-11161)
+  const gScpm = new THREE.Group(); globe.add(gScpm);
+  const SCPM_STYLE = { dc:[0xf2a65a,'DATACENTER'], power:[0xb8c7e8,'POWER PLANT'],
+                       landing:[0x63d6c4,'CABLE LANDING'], water:[0x5aa2ff,'WATER RIGHT'] };
+  const scpmPick = [];  // {obj, kind, recs}
+  {
+    const byKind = {}; for(const k of scpm.kinds) byKind[k] = [];
+    for(const p of scpm.points) byKind[p[2]].push(p);
+    for(const k of scpm.kinds){
+      const recs = byKind[k];
+      const arr = new Float32Array(recs.length*3);
+      recs.forEach((p,i)=>{ const v = ll2v(p[1], p[0], R*1.004); arr.set([v.x,v.y,v.z], i*3); });
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+      const pts = new THREE.Points(g, new THREE.PointsMaterial({color:SCPM_STYLE[k][0], size:2.4,
+        sizeAttenuation:false, transparent:true, opacity:0.9}));
+      pts.userData = {kind:'scpm', scpmKind:k, recs};
+      gScpm.add(pts); scpmPick.push(pts);
+    }
+  }
+  // gold pin for the selected SCPM point
+  const scpmPin = new THREE.Mesh(new THREE.SphereGeometry(0.03, 12, 12), new THREE.MeshBasicMaterial({color:0xC9A227}));
+  scpmPin.visible = false; gScpm.add(scpmPin);
+
+  const groups = {base:gBase, nodes:gNodes, geohex:gHex, topics:gTopics, cables:gCables, scpm:gScpm};
   function applyLayers(){
     for(const k of Object.keys(groups)) groups[k].visible = !!state.layers[k];
-    for(const cb of document.querySelectorAll('[data-layer]')) cb.checked = !!state.layers[cb.dataset.layer];
+    for(const b of document.querySelectorAll('.ltog'))
+      b.setAttribute('aria-pressed', String(!!state.layers[b.dataset.layer]));
+    if(!state.layers.topics) ring.visible = false;
+    if(!state.layers.scpm) scpmPin.visible = false;
   }
-  for(const cb of document.querySelectorAll('[data-layer]'))
-    cb.onchange = ()=>{ state.layers[cb.dataset.layer] = cb.checked; applyLayers(); pushURL(); };
+  for(const b of document.querySelectorAll('.ltog'))
+    b.onclick = ()=>{ const k = b.dataset.layer; state.layers[k] = !state.layers[k]; applyLayers(); pushURL(); };
 
   // ---- topic mode emphasis ----
   function applyTopicMode(){
@@ -464,11 +652,11 @@
 
   // ---- cards ----
   function esc(s){ const d=document.createElement('div'); d.textContent=s??''; return d.innerHTML; }
+  function openCardPanel(){ if(phoneDefault && !booted) return; if(!state.panels.card.open){ state.panels.card.open = true; applyPanels(); pushURL(); } }
   function showCard(a){
-    $('#card').innerHTML = `<h3>TOPIC VOXEL · ${esc((a.city||'').toUpperCase())}</h3>
-      <div class="ttl">${esc(a.topic)}</div>
+    $('#card').innerHTML = `<div class="ttl">${esc(a.topic)}</div>
       <div class="gloss">${esc(a.gloss)}</div>
-      <div class="kv">HEAT <b>${a.heat.toFixed(2)}</b><div class="heatbar"><i style="width:${Math.round(a.heat*100)}%"></i></div>
+      <div class="kv">KIND — <b>TOPIC VOXEL · ${esc((a.city||'').toUpperCase())}</b><br>HEAT <b>${a.heat.toFixed(2)}</b><div class="heatbar"><i style="width:${Math.round(a.heat*100)}%"></i></div>
       BASIS — ${esc(a.heat_method)}<br>
       ${a.place?`PLACE — <b>${esc(a.place)}</b><br>`:''}
       CELL — <b>face ${a.cell.face} · q ${a.cell.q} · r ${a.cell.r} · L${a.cell.layer}</b> (${esc(a.cell.kind)}), center ${a.cell.center[0]}, ${a.cell.center[1]}<br>
@@ -478,20 +666,37 @@
     ring.position.copy(dir).multiplyScalar(R + 0.05 + a.heat*0.55 + 0.02);
     ring.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1), dir);
     ring.visible = state.layers.topics;
+    openCardPanel();
   }
   function showNodeCard(nd){
     const down = !nd.probeOk || (nd.probeStatus>=400);
-    $('#card').innerHTML = `<h3>ESTATE NODE</h3>
-      <div class="ttl">${esc(nd.host)}</div>
+    $('#card').innerHTML = `<div class="ttl">${esc(nd.host)}</div>
       <div class="gloss">${esc((nd.dossier&&nd.dossier.what) || nd.title || 'Dossier pending.')}</div>
-      <div class="kv">STATUS — <b>${down?'DOWN':'LIVE'}</b> · probe ${nd.probeStatus} · ${nd.probeMs} ms · ${nd.probeRate} KB/s<br>
+      <div class="kv">KIND — <b>ESTATE NODE</b><br>STATUS — <b>${down?'DOWN':'LIVE'}</b> · probe ${nd.probeStatus} · ${nd.probeMs} ms · ${nd.probeRate} KB/s<br>
       GRADE — <b>${esc(nd.grade||'')}</b> · MINT — ${esc(nd.mint||'')}</div>
       <a class="src" href="${nd.url}" target="_blank" rel="noopener">SOURCE SURFACE ↗</a>`;
     ring.visible = false;
+    openCardPanel();
+  }
+  function showScpmCard(p){
+    const kind = p[2], extra = p[6] || {};
+    const gloss = extra.gloss || scpm.gloss_by_kind[kind] || '';
+    let kv = `KIND — <b>DC/SCPM · ${SCPM_STYLE[kind][1]}</b><br>POSITION — <b>${p[1]}, ${p[0]}</b> (as recorded)<br>`;
+    if(p[4]) kv += `GEOHEX (SOURCE) — <b>${esc(p[4])}</b> · gh7, the source build's own cell<br>`;
+    if(extra.fuel) kv += `FUEL — <b>${esc(extra.fuel)}</b><br>`;
+    if(extra.right_id) kv += `RIGHT — <b>${esc(extra.right_id)}</b> · ${esc(extra.right_type||'')} · STATUS <b>${esc(extra.status||'')}</b><br>OWNER — <b>${esc(extra.owner||'')}</b><br>`;
+    if(p[5]) kv += `PAYLOAD UUID — <b>${esc(p[5])}</b><br>`;
+    kv += `PROVENANCE — SCPM supply-map build (SOM-DOC-10778), registry element; payload frozen ${kind==='water'?'2026-10-01':'2026-09-17'}. The source carries no per-record evidence grade; this record renders at source standing.`;
+    $('#card').innerHTML = `<div class="ttl">${esc(p[3])}</div>
+      <div class="gloss">${esc(gloss)}</div>
+      <div class="kv">${kv}</div>`;
+    scpmPin.position.copy(ll2v(p[1], p[0], R*1.012));
+    scpmPin.visible = state.layers.scpm;
+    openCardPanel();
   }
 
   // ---- interaction: drag + inertia + picking + fly-to ----
-  let dragging=false, px=0, py=0, vx=0.0006, vy=0, last=performance.now(), idleAt=0;
+  let dragging=false, px=0, py=0, vx=0.0006, vy=0, idleAt=0, spin=true;
   let flyTarget = null;
   canvas.addEventListener('pointerdown', e=>{ dragging=true; px=e.clientX; py=e.clientY; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener('pointermove', e=>{
@@ -503,6 +708,7 @@
   });
   canvas.addEventListener('pointerup', e=>{ dragging=false; idleAt = performance.now()+2500; });
   const ray = new THREE.Raycaster(); const mouse = new THREE.Vector2();
+  ray.params.Points.threshold = 0.07;
   let downAt=0;
   canvas.addEventListener('pointerdown', ()=>{ downAt=performance.now(); });
   canvas.addEventListener('click', e=>{
@@ -513,6 +719,10 @@
     if(state.layers.topics){
       const hit = ray.intersectObject(vox);
       if(hit.length && hit[0].instanceId!==undefined){ showCard(A[hit[0].instanceId]); return; }
+    }
+    if(state.layers.scpm){
+      const hit = ray.intersectObjects(scpmPick);
+      if(hit.length && hit[0].index!==undefined){ showScpmCard(hit[0].object.userData.recs[hit[0].index]); return; }
     }
     if(state.layers.nodes){
       const hit = ray.intersectObjects(nodeMeshes);
@@ -531,13 +741,15 @@
     flyTo(c[2], c[3], instant); cityNote();
     const list = byCity[slug];
     if(list && list.length) showCard([...list].sort((a,b)=>b.heat-a.heat)[0]);
-    else $('#card').innerHTML = `<h3>${esc(c[1].toUpperCase())}</h3><div class="ttl">Not yet emitting.</div>
+    else $('#card').innerHTML = `<div class="ttl">${esc(c[1])} — not yet emitting.</div>
       <div class="gloss">x.${slug}says.com has not published a signal-voxel emission. When it does, its topics seat on this lattice by the same rule. The absence is shown, not filled.</div>`;
   }
   window.flyToCity = flyToCity;
+  $('#spinBtn').onclick = ()=>{ spin = !spin; $('#spinBtn').textContent = spin ? 'SPIN ❚❚' : 'SPIN ▶'; $('#spinBtn').classList.toggle('on', !spin); };
+  $('#resetBtn').onclick = ()=>{ flyTarget = null; globe.rotation.set(0,0,0); if(state.mode==='city') flyToCity(state.city); };
 
   function resize(){
-    const w = canvas.clientWidth, h = canvas.clientHeight;
+    const w = innerWidth, h = innerHeight;
     if(canvas.width !== Math.floor(w*renderer.getPixelRatio()) || canvas.height !== Math.floor(h*renderer.getPixelRatio()))
       renderer.setSize(w, h, false);
     camera.aspect = w/h; camera.updateProjectionMatrix();
@@ -548,13 +760,14 @@
     if(flyTarget){
       globe.quaternion.slerp(flyTarget, 0.07);
       if(globe.quaternion.angleTo(flyTarget) < 0.002) flyTarget = null;
-    } else if(!dragging && now > idleAt){
+    } else if(!dragging && spin && now > idleAt){
       globe.rotation.y += 0.0007;
     }
     renderer.render(scene, camera);
   }
-  applyLayers(); syncModeUI(); pushURL();
+  applyLayers(); applyPanels(); syncModeUI(); pushURL();
   if(state.mode==='city') flyToCity(state.city, true);
+  booted = true;
   requestAnimationFrame(tick);
 })();
 </script>
