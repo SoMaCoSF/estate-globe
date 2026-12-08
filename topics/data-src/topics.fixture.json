@@ -1,0 +1,14 @@
+{
+ "fixture": true,
+ "emitted_at": "FIXTURE — not an emission",
+ "records": [
+  {"city":"newyork","topic":"FIXTURE 01 — contract test topic","gloss":"Contract fixture record. Proves the assignment + render path end to end; carries no harvested signal.","heat":0.92,"heat_method":"FIXTURE — test value, not a harvested reading","source_url":"https://globe.somacosf.com/topics/#fixture","emitted_at":"FIXTURE"},
+  {"city":"newyork","topic":"FIXTURE 02 — contract test topic","gloss":"Contract fixture record. Proves the assignment + render path end to end; carries no harvested signal.","heat":0.78,"heat_method":"FIXTURE — test value, not a harvested reading","source_url":"https://globe.somacosf.com/topics/#fixture","emitted_at":"FIXTURE"},
+  {"city":"newyork","topic":"FIXTURE 03 — contract test topic","gloss":"Contract fixture record. Proves the assignment + render path end to end; carries no harvested signal.","heat":0.64,"heat_method":"FIXTURE — test value, not a harvested reading","source_url":"https://globe.somacosf.com/topics/#fixture","emitted_at":"FIXTURE"},
+  {"city":"newyork","topic":"FIXTURE 04 — contract test topic","gloss":"Contract fixture record. Proves the assignment + render path end to end; carries no harvested signal.","heat":0.51,"heat_method":"FIXTURE — test value, not a harvested reading","source_url":"https://globe.somacosf.com/topics/#fixture","emitted_at":"FIXTURE"},
+  {"city":"newyork","topic":"FIXTURE 05 — contract test topic","gloss":"Contract fixture record. Proves the assignment + render path end to end; carries no harvested signal.","heat":0.43,"heat_method":"FIXTURE — test value, not a harvested reading","source_url":"https://globe.somacosf.com/topics/#fixture","emitted_at":"FIXTURE"},
+  {"city":"newyork","topic":"FIXTURE 06 — contract test topic","gloss":"Contract fixture record. Proves the assignment + render path end to end; carries no harvested signal.","heat":0.35,"heat_method":"FIXTURE — test value, not a harvested reading","source_url":"https://globe.somacosf.com/topics/#fixture","emitted_at":"FIXTURE"},
+  {"city":"newyork","topic":"FIXTURE 07 — contract test topic","gloss":"Contract fixture record. Proves the assignment + render path end to end; carries no harvested signal.","heat":0.26,"heat_method":"FIXTURE — test value, not a harvested reading","source_url":"https://globe.somacosf.com/topics/#fixture","emitted_at":"FIXTURE"},
+  {"city":"newyork","topic":"FIXTURE 08 — contract test topic","gloss":"Contract fixture record. Proves the assignment + render path end to end; carries no harvested signal.","heat":0.18,"heat_method":"FIXTURE — test value, not a harvested reading","source_url":"https://globe.somacosf.com/topics/#fixture","emitted_at":"FIXTURE"}
+ ]
+}
