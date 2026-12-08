@@ -1,0 +1,53 @@
+{
+ "emitted_at": "2026-12-08T18:40:00Z",
+ "records": [
+  {
+   "city": "united-states",
+   "id": "bites",
+   "topic": "Bites \u2014 $6M to connect AI apps to ordering at 130,000 U.S. restaurants",
+   "gloss": "Bites raised $6M led by GV. It connects AI apps to ordering at 130,000 U.S.",
+   "heat": 0.167,
+   "heat_basis": "amount $6M of this issue's funding items ($5.5M\u2013$355M), log-scaled into [0.15, 0.95] \u2014 a display derivation, not a measured metric",
+   "source_url": "https://x.com/markfenner/status/2130363622509748707",
+   "place": "United States \u2014 130,000 restaurant locations, as stated in the item",
+   "category": "funding",
+   "emitted_at": "2026-12-08T18:40:00Z"
+  },
+  {
+   "city": "united-states",
+   "id": "quickbooks-in-claude",
+   "topic": "QuickBooks in Claude \u2014 generally available in the U.S.",
+   "gloss": "@Intuit and @AnthropicAI made QuickBooks in Claude generally available in the U.S. You can ask Claude to match transactions to invoices, reconcile accounts or catch up on bills.",
+   "heat": 0.1,
+   "heat_basis": "no amount stated in the item; baseline seating weight 0.10 \u2014 prism height for this record is not a claim",
+   "source_url": "https://x.com/markfenner/status/2130363622509748707",
+   "place": "United States \u2014 general availability, as stated in the item",
+   "category": "ai-at-work",
+   "emitted_at": "2026-12-08T18:40:00Z"
+  },
+  {
+   "city": "brussels-eu",
+   "id": "ec-dma-gatekeepers",
+   "topic": "AWS and Azure designated DMA gatekeepers \u2014 a first for cloud",
+   "gloss": "The European Commission designated AWS and Microsoft Azure as gatekeepers under the Digital Markets Act. They're the first cloud computing services to receive that designation.",
+   "heat": 0.1,
+   "heat_basis": "no amount stated in the item; baseline seating weight 0.10 \u2014 prism height for this record is not a claim",
+   "source_url": "https://x.com/markfenner/status/2130363622509748707",
+   "place": "European Union \u2014 designation by the European Commission, the actor named in the item",
+   "category": "policy",
+   "emitted_at": "2026-12-08T18:40:00Z"
+  },
+  {
+   "city": "united-states",
+   "id": "doj-nvidia-diversion",
+   "topic": "DOJ indictment \u2014 NVIDIA-powered servers allegedly diverted to China via Megaspeed",
+   "gloss": "The U.S. Justice Department unsealed an indictment alleging that NVIDIA-powered servers were diverted to China through Megaspeed.",
+   "heat": 0.1,
+   "heat_basis": "no amount stated in the item; baseline seating weight 0.10 \u2014 prism height for this record is not a claim",
+   "source_url": "https://x.com/markfenner/status/2130363622509748707",
+   "place": "United States \u2192 China \u2014 the diversion route as stated in the item",
+   "category": "policy",
+   "emitted_at": "2026-12-08T18:40:00Z"
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "anchors": {
+  "brussels-eu": {
+   "basis": "Brussels \u2014 seat of the European Commission, the actor named in the item",
+   "lat": 50.85,
+   "lon": 4.35
+  },
+  "united-states": {
+   "basis": "geographic center of the contiguous United States \u2014 the representative point for a U.S.-stated geography, not a surveyed place",
+   "lat": 39.83,
+   "lon": -98.58
+  }
+ },
+ "issue": "2026-12-08-hybrid-roundup",
+ "note": "Human/crew annotations for fields heuristics cannot extract. Place rule (SOM-DOC-11165): a record is placed only when the item text states a geography, or the named actor is itself a place-bearing institution; the basis rides the record. No company HQ is asserted anywhere in this file \u2014 the roundup states none.",
+ "records": {
+  "apptor-ai": {
+   "company": "Apptor AI",
+   "headline": "Apptor AI \u2014 $5.5M seed for deciding when to reach a customer",
+   "sector": "marketing"
+  },
+  "atom-computing": {
+   "company": "Atom Computing",
+   "headline": "Atom Computing \u2014 $355M quantum round at a $6B valuation",
+   "sector": "quantum computing"
+  },
+  "beam-2": {
+   "company": "Reflection AI (@reflection_ai)",
+   "headline": "Beam 2 \u2014 Reflection AI finishes pretraining (839B, 39B active)",
+   "match": "Beam 2",
+   "sector": "foundation models"
+  },
+  "bites": {
+   "company": "Bites",
+   "headline": "Bites \u2014 $6M to connect AI apps to ordering at 130,000 U.S. restaurants",
+   "place": "United States \u2014 130,000 restaurant locations, as stated in the item",
+   "place_anchor": "united-states",
+   "place_basis": "stated in item: the locations are U.S. locations; seated on the U.S. anchor, not at any company address",
+   "sector": "food commerce"
+  },
+  "ceres": {
+   "company": "Ceres",
+   "headline": "Ceres \u2014 $65M for chips that compute with light",
+   "sector": "photonics / semiconductors"
+  },
+  "concept": {
+   "company": "Concept",
+   "headline": "Concept \u2014 $18M seed for company-tailored agents",
+   "sector": "enterprise agents"
+  },
+  "crystil": {
+   "company": "Crystil",
+   "headline": "Crystil \u2014 $6M to trace AI spending to the team or customer",
+   "sector": "AI cost analytics"
+  },
+  "doj-nvidia-diversion": {
+   "company": "U.S. Justice Department",
+   "cross_links": [
+    {
+     "label": "DC/SCPM LAYER \u2014 the estate supply-chain map carries the datacenter and server geography this indictment concerns",
+     "url": "/topics/?layers=base,geohex,scpm"
+    }
+   ],
+   "headline": "DOJ indictment \u2014 NVIDIA-powered servers allegedly diverted to China via Megaspeed",
+   "match": "Megaspeed",
+   "place": "United States \u2192 China \u2014 the diversion route as stated in the item",
+   "place_anchor": "united-states",
+   "place_basis": "stated in item: a U.S. Justice Department indictment over diversion to China; seated on the U.S. anchor (the acting authority)",
+   "sector": "export enforcement / supply chain"
+  },
+  "ec-dma-gatekeepers": {
+   "company": "European Commission",
+   "headline": "AWS and Azure designated DMA gatekeepers \u2014 a first for cloud",
+   "match": "Digital Markets Act",
+   "place": "European Union \u2014 designation by the European Commission, the actor named in the item",
+   "place_anchor": "brussels-eu",
+   "place_basis": "actor named in item: the European Commission; seated at Brussels, the Commission's seat \u2014 an institution's seat, not a company HQ",
+   "sector": "regulation"
+  },
+  "epana-biotech": {
+   "company": "Epana Biotech (@epanabiotech)",
+   "headline": "Epana Biotech \u2014 out of stealth with $118M for its GAIA autoimmune model",
+   "match": "@epanabiotech",
+   "sector": "biotechnology"
+  },
+  "formal": {
+   "company": "Formal",
+   "headline": "Formal \u2014 $35M for controlling what AI agents may do",
+   "sector": "agent security"
+  },
+  "inco-ai": {
+   "company": "Inco AI",
+   "headline": "Inco AI \u2014 $45M seed to automate model tuning across chips",
+   "sector": "AI infrastructure"
+  },
+  "litellm": {
+   "company": "LiteLLM (@LiteLLM)",
+   "headline": "LiteLLM \u2014 $24.7M for the open-source multi-provider gateway",
+   "match": "@LiteLLM",
+   "sector": "developer infrastructure"
+  },
+  "microsoft-model-evaluation": {
+   "company": "Microsoft (@Microsoft)",
+   "headline": "Microsoft \u2014 governments should evaluate the most capable models",
+   "match": "@Microsoft called for governments",
+   "sector": "AI policy"
+  },
+  "muse-ember-1-1": {
+   "company": "Meta (@Meta)",
+   "headline": "Muse Ember 1.1 \u2014 Meta's model, free through December 15",
+   "match": "Muse Ember 1.1",
+   "sector": "foundation models"
+  },
+  "nano-banana-3": {
+   "company": "Google DeepMind (@GoogleDeepMind)",
+   "headline": "Nano Banana 3 \u2014 DeepMind's layered image editor",
+   "match": "Nano Banana 3",
+   "sector": "image models"
+  },
+  "obin": {
+   "company": "Obin",
+   "headline": "Obin \u2014 $28M for AI financial operations",
+   "sector": "financial operations"
+  },
+  "openai-millennium": {
+   "company": "OpenAI \u00d7 Millennium",
+   "headline": "OpenAI \u00d7 Millennium \u2014 ChatGPT and Codex expand inside the firm",
+   "match": "Millennium",
+   "sector": "enterprise AI deployment"
+  },
+  "opmed": {
+   "company": "Opmed",
+   "headline": "Opmed \u2014 $30M for hospital surgery scheduling",
+   "sector": "healthcare operations"
+  },
+  "quantum-machines-quanta": {
+   "company": "Quantum Machines",
+   "headline": "Quanta \u2014 an AI agent calibrates a 21-qubit chip it had never seen",
+   "match": "Quanta",
+   "sector": "quantum control"
+  },
+  "quickbooks-in-claude": {
+   "company": "Intuit \u00d7 Anthropic (@Intuit, @AnthropicAI)",
+   "headline": "QuickBooks in Claude \u2014 generally available in the U.S.",
+   "match": "QuickBooks in Claude",
+   "place": "United States \u2014 general availability, as stated in the item",
+   "place_anchor": "united-states",
+   "place_basis": "stated in item: generally available in the U.S.; seated on the U.S. anchor, not at any company address",
+   "sector": "accounting / applied AI"
+  },
+  "reflexivity": {
+   "company": "Reflexivity (@ReflexivityAi)",
+   "headline": "Reflexivity \u2014 $52M Series C for AI investment research",
+   "match": "@ReflexivityAi",
+   "sector": "investment research"
+  },
+  "tripo-h3-5": {
+   "company": "Tripo AI",
+   "headline": "Tripo H3.5 \u2014 a reference image becomes a printable 3D model",
+   "match": "H3.5",
+   "sector": "3D generation"
+  },
+  "white-circle": {
+   "company": "White Circle",
+   "headline": "White Circle \u2014 $60M at a $500M valuation for independent AI monitoring",
+   "sector": "AI governance / monitoring"
+  }
+ }
+}

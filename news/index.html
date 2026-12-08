@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<!--
+Ghost Catalog
+SOM-DOC-11165-v1.0.0
+title: NEWS — THE GLOBAL AI NEWS MAP (GLOBE FAMILY, NEWS VIEW)
+built: 2026-12-08
+The estate globe's news view: newsletter issues parsed into records
+(somaco.news-records/1), the placed ones seated on rustgis-geohex cells
+over the geocentric frame, the unplaced ones carried in the source rail.
+Augment-only sibling of /, /v2/, /topics/, /github/ — their bytes frozen.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEWS — The Global AI News Map · SoMaCoSF</title>
+<style>
+  :root{
+    --ink:#dbe7f5; --dim:#8fa6c4; --faint:#5b7292;
+    --panel:rgba(8,14,24,.88); --panel2:rgba(10,18,30,.94);
+    --line:#22334d; --gold:#C9A227;
+    --funding:#2ec4a8; --models:#5aa2ff; --work:#b8c7e8; --policy:#f2a65a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#04070c;color:var(--ink);overflow:hidden}
+  body{font-family:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
+       font-size:14px;line-height:1.5;-webkit-text-size-adjust:100%}
+  #gl{position:fixed;inset:0;display:block;touch-action:none;cursor:grab}
+  #gl:active{cursor:grabbing}
+  .bar{position:fixed;left:0;right:0;z-index:5;display:flex;align-items:center;gap:10px;
+       padding:10px 14px;background:linear-gradient(180deg,rgba(4,7,12,.92),rgba(4,7,12,0));pointer-events:none}
+  .bar>*{pointer-events:auto}
+  #topbar{top:0}
+  #bottombar{bottom:0;background:linear-gradient(0deg,rgba(4,7,12,.92),rgba(4,7,12,0));
+            justify-content:space-between;font-size:11px;color:var(--dim)}
+  .brand{font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--ink);white-space:nowrap}
+  .brand small{display:block;font-weight:400;letter-spacing:.08em;color:var(--dim);font-size:10px}
+  .views{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+  .vchip{border:1px solid var(--line);background:var(--panel);color:var(--dim);border-radius:999px;
+         padding:4px 11px;font:inherit;font-size:11px;letter-spacing:.08em;text-decoration:none;cursor:pointer}
+  .vchip.here{color:#0a0f16;background:var(--gold);border-color:var(--gold);font-weight:700}
+  .panel{position:fixed;z-index:6;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+         backdrop-filter:blur(8px);padding:14px 16px;max-height:calc(100dvh - 150px);overflow:auto;overscroll-behavior:contain}
+  #left{left:14px;top:76px;width:308px}
+  #card{right:14px;top:76px;width:330px;display:none;background:var(--panel2)}
+  h1{font-size:15px;margin:0 0 4px;letter-spacing:.06em}
+  h2{font-size:11px;letter-spacing:.14em;color:var(--dim);margin:16px 0 7px;font-weight:700}
+  h2:first-child{margin-top:0}
+  .premise{color:var(--ink);font-size:13px}
+  .path{color:var(--dim);font-size:12px}
+  .path b{color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1px solid var(--line);background:rgba(16,26,42,.8);color:var(--dim);border-radius:999px;
+        padding:4px 10px;font:inherit;font-size:11px;cursor:pointer;letter-spacing:.04em}
+  .chip.on{color:var(--ink);border-color:var(--dim)}
+  .chip .n{color:var(--faint)}
+  .chip.swatch::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;
+        background:var(--c,#888);margin-right:6px;vertical-align:0}
+  .rail{display:flex;flex-direction:column;gap:6px}
+  .ritem{border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer;background:rgba(16,26,42,.55)}
+  .ritem:hover{border-color:var(--dim)}
+  .ritem.sel{border-color:var(--gold)}
+  .ritem .co{font-size:12px;color:var(--ink)}
+  .ritem .hd{font-size:11px;color:var(--dim)}
+  .ritem .amt{color:var(--funding);font-size:11px}
+  .kv{display:grid;grid-template-columns:86px 1fr;gap:3px 10px;font-size:12px;margin-top:10px}
+  .kv dt{color:var(--faint);letter-spacing:.08em;font-size:10px;padding-top:2px}
+  .kv dd{margin:0;color:var(--ink)}
+  .kv dd a{color:var(--models)}
+  #card h3{margin:0;font-size:15px;line-height:1.35}
+  #card .co{color:var(--dim);font-size:12px;margin-top:2px}
+  #card .gloss{font-size:13px;margin-top:9px;color:var(--ink)}
+  .xclose{position:absolute;top:8px;right:10px;background:none;border:none;color:var(--dim);
+          font:inherit;font-size:16px;cursor:pointer;padding:4px 8px}
+  .sheetbtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;
+            padding:5px 12px;font:inherit;font-size:11px;letter-spacing:.08em;cursor:pointer}
+  #sheet{position:fixed;inset:0;z-index:9;background:rgba(3,5,9,.96);display:none;overflow:auto;padding:26px 18px 60px}
+  #sheet .wrap{max-width:880px;margin:0 auto}
+  #sheet h2{font-size:13px;color:var(--ink);margin-top:26px}
+  #sheet p, #sheet li{font-size:13px;color:var(--dim)}
+  #sheet b, #sheet td b{color:var(--ink)}
+  table{border-collapse:collapse;width:100%;font-size:12px}
+  th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;color:var(--dim)}
+  th{color:var(--faint);letter-spacing:.08em;font-size:10px}
+  .idx{cursor:pointer}
+  .idx:hover td{color:var(--ink)}
+  .seam{border-left:3px solid var(--gold);padding:6px 10px;background:rgba(201,162,39,.06);margin:8px 0;font-size:12px;color:var(--dim)}
+  #boot{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+        background:#04070c;color:var(--dim);letter-spacing:.1em;font-size:12px;text-align:center;padding:20px}
+  @media (max-width:760px){
+    #topbar{flex-wrap:wrap}
+    .views{margin-left:0;justify-content:flex-start}
+    #left{left:8px;right:8px;top:auto;bottom:52px;width:auto;max-height:44dvh}
+    #card{left:8px;right:8px;top:96px;width:auto;max-height:52dvh}
+    .brand small{display:none}
+    #bottombar .mid{display:none}
+    #counts{display:none}
+    #bottombar{justify-content:flex-end}
+  }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="boot">LOADING THE NEWS MAP…</div>
+
+<header class="bar" id="topbar">
+  <div class="brand">◈ NEWS — THE GLOBAL AI NEWS MAP<small>GLOBE.SOMACOSF.COM · ESTATE GLOBE FAMILY</small></div>
+  <nav class="views" aria-label="Estate globe views">
+    <a class="vchip" href="/">V1</a>
+    <a class="vchip" href="/v2/">V2</a>
+    <a class="vchip" href="/topics/">TOPICS</a>
+    <a class="vchip" href="/github/">GITHUB</a>
+    <span class="vchip here">NEWS</span>
+  </nav>
+</header>
+
+<aside class="panel" id="left">
+  <h1>The day's AI, seated on the globe.</h1>
+  <p class="premise">Newsletter issues are parsed into records — company,
+  amount, sector, place where the item itself states one. Records with a
+  stated place are seated on geohex cells; the rest ride in the source
+  rail below, unplaced rather than invented.</p>
+  <p class="path"><b>1</b> drag the globe · <b>2</b> tap a prism for its
+  record card · <b>3</b> the rail carries every unplaced record — nothing
+  is dropped for lacking a place.</p>
+
+  <h2>LAYERS</h2>
+  <div class="chips" id="layerChips"></div>
+
+  <h2>SOURCES</h2>
+  <div class="chips" id="sourceChips"></div>
+
+  <h2>SECTIONS</h2>
+  <div class="chips" id="sectionChips"></div>
+
+  <h2 id="railTitle">SOURCE RAIL — UNPLACED RECORDS</h2>
+  <div class="rail" id="rail"></div>
+</aside>
+
+<aside class="panel" id="card" aria-live="polite"></aside>
+
+<footer class="bar" id="bottombar">
+  <span id="counts">—</span>
+  <span class="mid">EVERY RECORD TRACES TO ITS ISSUE TEXT · PLACES ONLY WHERE STATED</span>
+  <button class="sheetbtn" id="openSheet">INDEX · SOURCES · METHOD</button>
+</footer>
+
+<section id="sheet"><div class="wrap">
+  <button class="sheetbtn" id="closeSheet">← BACK TO THE GLOBE</button>
+  <h2>THE RECORD INDEX</h2>
+  <p>Every record parsed from the seeded issue — placed and unplaced
+  alike. Select a row to open its card on the globe.</p>
+  <table id="idxTable"><thead><tr><th>COMPANY</th><th>HEADLINE</th><th>SECTION</th><th>AMOUNT</th><th>PLACE</th></tr></thead><tbody></tbody></table>
+
+  <h2>THE SOURCES LEDGER</h2>
+  <p id="ledgerNote"></p>
+  <table id="srcTable"><thead><tr><th>SOURCE</th><th>PUBLISHER</th><th>CADENCE</th><th>STATUS</th><th>CENSUS</th></tr></thead><tbody></tbody></table>
+
+  <h2>METHOD</h2>
+  <p><b>Intake.</b> An issue (email body, pasted text, or a public post)
+  is converted to intake format — header lines, sections, one item per
+  paragraph — and parsed by <b>parse_issue.py</b> (estate-globe tree,
+  news/intake/). Amounts are extracted from the item's own words; a
+  figure stated as a total is kept as a total. When an issue states a
+  funding tally, the parsed sum must match it or the parse fails.</p>
+  <p><b>Places.</b> A record carries a place only when the item itself
+  states the geography — the basis is printed on its card. Company
+  headquarters are never inferred. Unplaced records still emit; they
+  render in the source rail, not on fabricated cells.</p>
+  <p><b>Seating.</b> Placed records are seated by <b>rustgis-geohex</b> on
+  the geocentric basis: each record takes the free lattice cell nearest
+  its place anchor, hottest first. Heat is a display derivation from the
+  record's amount (log-scaled share of the issue's largest raise; a flat
+  baseline when the item states no amount) — its basis is printed on
+  every card.</p>
+  <p><b>The mailbox rule.</b> <span id="privacyRule"></span></p>
+  <p><b>Cross-links.</b> A record whose subject is already mapped
+  elsewhere in the estate links to that view instead of duplicating its
+  geometry — the DOJ NVIDIA-diversion record links to the SCPM layer on
+  the Topics view.</p>
+
+  <h2>SEAMS — READ AT FULL SIZE</h2>
+  <div class="seam">One issue is seeded: Hybrid's AI Roundup of
+  2026-12-08. The other ledger sources have no records yet — the map
+  grows issue by issue, never by backfill invention.</div>
+  <div class="seam">Of 24 seeded records, 4 carry a place the items
+  themselves state (at country / institution grain — the roundup names no
+  headquarters). The United States anchor is the contiguous-U.S.
+  geographic center, a representative point, labeled as such on every
+  card that uses it.</div>
+  <div class="seam">The geohex frame pins — WGS84 ECEF frame, geocentric
+  normal, base size — are carried in every emission and still await the
+  founder's confirmation. Seating is derivation-only; zero canonical
+  cells are minted.</div>
+  <div class="seam">The recurring intake sweep is specified in the tree
+  (news/INTAKE.md) and not yet armed; subscriptions to the inbox of
+  record are gated and none has been placed.</div>
+</div></section>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const ll2v = (lat, lon, R) => {
+  const phi = (90 - lat) * Math.PI / 180, th = (lon + 180) * Math.PI / 180;
+  return [-R * Math.sin(phi) * Math.cos(th), R * Math.cos(phi), R * Math.sin(phi) * Math.sin(th)];
+};
+const SECTION_COLORS = { "funding": "#2ec4a8", "models-tools": "#5aa2ff",
+                         "ai-at-work": "#b8c7e8", "policy": "#f2a65a" };
+const SECTION_NAMES = { "funding": "Funding", "models-tools": "Models & tools",
+                        "ai-at-work": "AI at work", "policy": "Policy" };
+const state = { layers: { base: true, geohex: true, news: true },
+                sources: {}, sections: {}, sel: null };
+
+async function loadThree() {
+  // the estate vendored build is an ES module — dynamic import, as /topics does
+  const parts = [];
+  for (let i = 0; i < 9; i++) { const r = await fetch('/vendor/three.part' + i); parts.push(await r.blob()); }
+  return import(URL.createObjectURL(new Blob(parts, { type: 'text/javascript' })));
+}
+
+let T, scene, camera, renderer, group, newsMesh, newsRecs = [], hexMesh, rayc, pointer;
+let NEWS = null;
+
+init();
+async function init() {
+  try {
+    T = await loadThree();
+    const [grid, news] = await Promise.all([
+      fetch('/topics/data/grid.json').then(r => r.json()),
+      fetch('data/news.json').then(r => r.json()),
+    ]);
+    NEWS = news;
+    buildUI(news);
+    buildScene(grid, news);
+    $('#boot').style.display = 'none';
+    const sel = new URLSearchParams(location.search).get('sel');
+    if (sel) selectRecord(sel, false);
+  } catch (e) {
+    $('#boot').textContent = 'THE NEWS MAP COULD NOT LOAD — ' + e.message;
+  }
+}
+
+function chip(parent, label, on, fn, extra) {
+  const b = document.createElement('button');
+  b.className = 'chip' + (on ? ' on' : '') + (extra ? ' ' + extra.cls : '');
+  if (extra && extra.color) b.style.setProperty('--c', extra.color);
+  b.innerHTML = label;
+  b.onclick = () => { fn(b); };
+  parent.appendChild(b);
+  return b;
+}
+
+function buildUI(news) {
+  // layers
+  const lc = $('#layerChips');
+  [['base', 'BASE'], ['geohex', 'GEOHEX'], ['news', 'NEWS']].forEach(([k, label]) => {
+    chip(lc, label, state.layers[k], b => {
+      state.layers[k] = !state.layers[k];
+      b.classList.toggle('on', state.layers[k]); applyLayers();
+    });
+  });
+  // sources (only sources with records get chips; the ledger lists all)
+  const sc = $('#sourceChips');
+  const bySrc = {};
+  news.records.forEach(r => { bySrc[r.source] = (bySrc[r.source] || 0) + 1; });
+  Object.keys(bySrc).forEach(id => {
+    const src = news.sources.find(s => s.id === id);
+    state.sources[id] = true;
+    chip(sc, `${src ? src.name : id} <span class="n">${bySrc[id]}</span>`, true, b => {
+      state.sources[id] = !state.sources[id];
+      b.classList.toggle('on', state.sources[id]); refresh();
+    });
+  });
+  // sections
+  const ec = $('#sectionChips');
+  Object.keys(SECTION_COLORS).forEach(id => {
+    const n = news.records.filter(r => r.section === id).length;
+    if (!n) return;
+    state.sections[id] = true;
+    chip(ec, `${SECTION_NAMES[id]} <span class="n">${n}</span>`, true, b => {
+      state.sections[id] = !state.sections[id];
+      b.classList.toggle('on', state.sections[id]); refresh();
+    }, { cls: 'swatch', color: SECTION_COLORS[id] });
+  });
+  // counts line
+  const c = news.counts;
+  $('#counts').textContent =
+    `${c.records} RECORDS · ${c.placed} SEATED · ${c.unplaced} IN RAIL · ${c.issues} ISSUE · LEDGER ${c.sources_in_ledger} SOURCES`;
+  // sheet: index + ledger
+  const tb = $('#idxTable tbody');
+  news.records.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.className = 'idx';
+    tr.innerHTML = `<td><b>${r.company}</b></td><td>${r.headline}</td>
+      <td>${SECTION_NAMES[r.section] || r.section}</td>
+      <td>${r.amount_usd_m != null ? '$' + r.amount_usd_m + 'M' : '—'}</td>
+      <td>${r.place ? r.place : 'unplaced'}</td>`;
+    tr.onclick = () => { $('#sheet').style.display = 'none'; selectRecord(r.id, true); };
+    tb.appendChild(tr);
+  });
+  $('#ledgerNote').innerHTML =
+    `Inbox of record: <b>${news.inbox_of_record}</b> (subscriptions, where still needed, ` +
+    `are addressed here — gated, none placed). Operational inbox: <b>${news.operational_inbox}</b> — ` +
+    `what already arrives there was enumerated by a metadata-only census on ${news.census.date}: ` +
+    `sender, subject and date only; no body was read.`;
+  const sb = $('#srcTable tbody');
+  news.sources.forEach(s => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><b>${s.name}</b></td><td>${s.publisher}</td><td>${s.cadence}</td>
+      <td>${s.status}</td>
+      <td>${s.census.found ? 'arrives · latest ' + s.census.latest_issue : 'not arriving'}</td>`;
+    sb.appendChild(tr);
+  });
+  $('#privacyRule').textContent = news.privacy_rule;
+  $('#openSheet').onclick = () => { $('#sheet').style.display = 'block'; };
+  $('#closeSheet').onclick = () => { $('#sheet').style.display = 'none'; };
+  renderRail();
+}
+
+function visible(r) {
+  return state.sources[r.source] !== false && state.sections[r.section] !== false;
+}
+
+function renderRail() {
+  const rail = $('#rail');
+  rail.innerHTML = '';
+  NEWS.records.filter(r => !r.cell && visible(r)).forEach(r => {
+    const d = document.createElement('div');
+    d.className = 'ritem' + (state.sel === r.id ? ' sel' : '');
+    d.dataset.id = r.id;
+    d.innerHTML = `<div class="co">${r.company}
+      ${r.amount_usd_m != null ? `<span class="amt"> · $${r.amount_usd_m}M</span>` : ''}</div>
+      <div class="hd">${r.headline}</div>`;
+    d.onclick = () => selectRecord(r.id, false);
+    rail.appendChild(d);
+  });
+}
+
+function buildScene(grid, news) {
+  const cv = $('#gl');
+  renderer = new T.WebGLRenderer({ canvas: cv, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  scene = new T.Scene();
+  camera = new T.PerspectiveCamera(42, 1, 0.1, 300);
+  group = new T.Group(); scene.add(group);
+  const R = 10;
+
+  // stars
+  const starGeo = new T.BufferGeometry(); const sp = [];
+  for (let i = 0; i < 1600; i++) {
+    const v = new T.Vector3().randomDirection().multiplyScalar(90 + Math.random() * 60);
+    sp.push(v.x, v.y, v.z);
+  }
+  starGeo.setAttribute('position', new T.Float32BufferAttribute(sp, 3));
+  scene.add(new T.Points(starGeo, new T.PointsMaterial({ color: 0x8fa6c4, size: 0.55 })));
+
+  // base sphere + wire
+  const base = new T.Mesh(new T.SphereGeometry(R, 48, 32),
+    new T.MeshBasicMaterial({ color: 0x0a1626 }));
+  base.name = 'baseMesh'; group.add(base);
+  const wire = new T.Mesh(new T.SphereGeometry(R * 1.001, 36, 24),
+    new T.MeshBasicMaterial({ color: 0x2a4a73, wireframe: true, transparent: true, opacity: 0.35 }));
+  wire.name = 'wireMesh'; group.add(wire);
+
+  // geohex prisms (shared grid from the topics view)
+  const cells = grid.cells;
+  const hexGeo = new T.CylinderGeometry(0.30, 0.30, 1, 6);
+  hexMesh = new T.InstancedMesh(hexGeo, new T.MeshBasicMaterial({ color: 0x35507a }), cells.length);
+  const m4 = new T.Matrix4(), up = new T.Vector3(0, 1, 0), q = new T.Quaternion(), one = new T.Vector3(1, 1, 1);
+  const flat = new T.Vector3(1, 0.12, 1);
+  cells.forEach((c, i) => {
+    const p = new T.Vector3(...ll2v(c.center[0], c.center[1], R));
+    const n = p.clone().normalize();
+    q.setFromUnitVectors(up, n);
+    m4.compose(p.clone().addScaledVector(n, 0.03), q, flat);
+    hexMesh.setMatrixAt(i, m4);
+  });
+  hexMesh.name = 'hexMesh'; group.add(hexMesh);
+
+  // news prisms — one instance per placed record, rebuilt on filter change
+  newsMesh = new T.Group(); newsMesh.name = 'newsGroup'; group.add(newsMesh);
+  buildNewsPrisms();
+
+  rayc = new T.Raycaster(); pointer = new T.Vector2();
+  addInteraction(cv);
+  applyLayers();
+  resize(); addEventListener('resize', resize);
+  let t = 0;
+  (function loop() {
+    requestAnimationFrame(loop);
+    t += 0.0016;
+    if (!dragging) group.rotation.y = t;
+    renderer.render(scene, camera);
+  })();
+}
+
+function buildNewsPrisms() {
+  while (newsMesh.children.length) newsMesh.remove(newsMesh.children[0]);
+  newsRecs = NEWS.records.filter(r => r.cell && visible(r));
+  const R = 10;
+  const up = new T.Vector3(0, 1, 0), q = new T.Quaternion(), m4 = new T.Matrix4();
+  newsRecs.forEach((r, i) => {
+    const h = 0.25 + r.heat * 1.5;
+    const geo = new T.CylinderGeometry(0.16, 0.19, h, 6);
+    const mat = new T.MeshBasicMaterial({ color: new T.Color(SECTION_COLORS[r.section] || '#dbe7f5') });
+    const mesh = new T.Mesh(geo, mat);
+    const p = new T.Vector3(...ll2v(r.lat, r.lon, R));
+    const n = p.clone().normalize();
+    q.setFromUnitVectors(up, n);
+    mesh.quaternion.copy(q);
+    mesh.position.copy(p).addScaledVector(n, h / 2);
+    mesh.userData.recId = r.id;
+    newsMesh.add(mesh);
+    if (state.sel === r.id) {
+      const ring = new T.Mesh(new T.TorusGeometry(0.34, 0.035, 8, 24),
+        new T.MeshBasicMaterial({ color: 0xC9A227 }));
+      ring.position.copy(p).addScaledVector(n, 0.06);
+      ring.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), n);
+      newsMesh.add(ring);
+    }
+  });
+}
+
+function applyLayers() {
+  group.children.forEach(ch => {
+    if (ch.name === 'baseMesh' || ch.name === 'wireMesh') ch.visible = state.layers.base;
+    if (ch.name === 'hexMesh') ch.visible = state.layers.geohex;
+    if (ch.name === 'newsGroup') ch.visible = state.layers.news;
+  });
+}
+
+function refresh() { buildNewsPrisms(); renderRail(); }
+
+let dragging = false;
+function addInteraction(cv) {
+  let px = 0, py = 0, moved = 0;
+  const down = (x, y) => { dragging = true; moved = 0; px = x; py = y; };
+  const move = (x, y) => {
+    if (!dragging) return;
+    const dx = x - px, dy = y - py; moved += Math.abs(dx) + Math.abs(dy);
+    group.rotation.y += dx * 0.005;
+    group.rotation.x = Math.max(-1.2, Math.min(1.2, group.rotation.x + dy * 0.005));
+    px = x; py = y;
+  };
+  const upFn = (x, y) => {
+    dragging = false;
+    if (moved < 6) pick(x, y);
+  };
+  cv.addEventListener('pointerdown', e => down(e.clientX, e.clientY));
+  addEventListener('pointermove', e => move(e.clientX, e.clientY));
+  addEventListener('pointerup', e => upFn(e.clientX, e.clientY));
+  cv.addEventListener('wheel', e => {
+    e.preventDefault();
+    camera.position.z = Math.max(14, Math.min(60, camera.position.z + e.deltaY * 0.02));
+  }, { passive: false });
+  let pinch = 0;
+  cv.addEventListener('touchmove', e => {
+    if (e.touches.length === 2) {
+      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX,
+                           e.touches[0].clientY - e.touches[1].clientY);
+      if (pinch) camera.position.z = Math.max(14, Math.min(60, camera.position.z + (pinch - d) * 0.05));
+      pinch = d;
+    }
+  }, { passive: true });
+  cv.addEventListener('touchend', () => { pinch = 0; });
+  camera.position.z = innerWidth < 760 ? 40 : 31;
+}
+
+function pick(x, y) {
+  pointer.x = (x / innerWidth) * 2 - 1;
+  pointer.y = -(y / innerHeight) * 2 + 1;
+  rayc.setFromCamera(pointer, camera);
+  const hits = rayc.intersectObjects(newsMesh.children, false);
+  if (hits.length && hits[0].object.userData.recId) selectRecord(hits[0].object.userData.recId, false);
+}
+
+function fmtAmt(r) {
+  let s = r.amount_usd_m != null ? `$${r.amount_usd_m}M` : '—';
+  if (r.total_funding_usd_m != null) s += ` (total funding $${r.total_funding_usd_m}M)`;
+  return s;
+}
+
+function selectRecord(id, fly) {
+  const r = NEWS.records.find(x => x.id === id);
+  if (!r) return;
+  state.sel = id;
+  const src = NEWS.sources.find(s => s.id === r.source);
+  const iss = NEWS.issues.find(i => i.id === r.issue);
+  const card = $('#card');
+  const links = (r.cross_links || []).map(l =>
+    `<a href="${l.url}">${l.label}</a>`).join(' · ');
+  card.innerHTML = `
+    <button class="xclose" onclick="document.querySelector('#card').style.display='none'">×</button>
+    <h3>${r.headline}</h3>
+    <div class="co">${r.company} · ${SECTION_NAMES[r.section] || r.section}</div>
+    <p class="gloss">${r.gloss}</p>
+    <dl class="kv">
+      <dt>SOURCE</dt><dd>${src ? src.name : r.source} — ${src ? src.credit : ''}</dd>
+      <dt>ISSUE</dt><dd><a href="${r.source_url}" target="_blank" rel="noopener">${iss ? iss.title + ' · ' + iss.date : r.issue}</a></dd>
+      <dt>AMOUNT</dt><dd>${fmtAmt(r)}</dd>
+      <dt>SECTOR</dt><dd>${r.sector}</dd>
+      <dt>PLACE</dt><dd>${r.place ? `${r.place} — ${r.place_basis}` : 'unplaced — the item states no geography; carried in the source rail'}</dd>
+      ${r.cell ? `<dt>CELL</dt><dd>${r.cell.id} · face ${r.cell.face} · q ${r.cell.q} · r ${r.cell.r} · L${r.cell.layer}</dd>` : ''}
+      <dt>HEAT</dt><dd>${r.heat.toFixed(2)} — ${r.heat_basis}</dd>
+      ${links ? `<dt>ESTATE</dt><dd>${links}</dd>` : ''}
+    </dl>`;
+  card.style.display = 'block';
+  buildNewsPrisms(); renderRail();
+  const u = new URL(location.href);
+  u.searchParams.set('sel', id);
+  history.replaceState(null, '', u);
+}
+
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+</script>
+</body>
+</html>

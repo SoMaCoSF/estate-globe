@@ -1,0 +1,61 @@
+SOURCE: hybrid-roundup
+ISSUE: Tuesday AI roundup — 2026-12-08
+DATE: 2026-12-08
+URL: https://x.com/markfenner/status/2130363622509748707
+TALLY: $493.2M in funding across 13 AI companies today, plus Atom Computing's $355M quantum round — $848.2M in the roundup, as counted by the author.
+
+## Who raised today
+
+Atom Computing raised $355M at a $6B valuation to build quantum computers that use individual atoms as qubits.
+
+@epanabiotech came out of stealth with $118M. Its AI model, GAIA, helps researchers identify which cells are driving autoimmune diseases and where a treatment might intervene.
+
+Ceres raised $65M for chips that use light to do the math behind AI inference. Maverick Silicon led the Series A.
+
+White Circle raised $60M at a $500M valuation. It builds software companies can use to independently monitor what their AI systems are doing.
+
+@ReflexivityAi raised $52M for AI tools used in investment research. London Stock Exchange Group led the Series C.
+
+Inco AI raised a $45M seed to build software that tunes how models run across different chips. Today, much of that optimization is still done by hand.
+
+Formal raised $35M for security software that lets companies control which actions an AI agent can take once it has access to a system.
+
+Opmed raised $30M to help hospitals schedule surgeries and make sure the right staff are available when an operating room is free.
+
+Obin raised $28M for AI that handles financial operations, including processing loan notices. That brings its total funding to $35M.
+
+@LiteLLM announced $24.7M led by Kleiner Perkins. Its open source gateway lets developers use multiple model providers through one API, track spending and switch providers if one goes down.
+
+Concept raised an $18M seed led by @a16z to build agents tailored to how each company works.
+
+Bites raised $6M led by GV. It connects AI apps to ordering at 130,000 U.S. restaurant locations. Diners pay a flat $1 fee and restaurants pay no commission.
+
+Crystil raised $6M to help companies trace AI spending back to the team or customer generating the bill.
+
+Apptor AI raised a $5.5M seed for software that helps businesses decide when and how to reach individual customers.
+
+## Models and developer tools
+
+@GoogleDeepMind released Nano Banana 3. You can take a flat image, split it into editable layers and change one object while keeping the rest of the image intact. It also supports transparent backgrounds.
+
+@Meta released Muse Ember 1.1. It's free through December 15. After that, API pricing is $0.07 per million input tokens and $0.35 per million output tokens, 30% below Ember 1.0.
+
+@reflection_ai finished pretraining Beam 2 on 30.7 trillion tokens. The model has 839 billion parameters, with 39 billion active per token. Today's release was the training report.
+
+Tripo AI introduced H3.5. Give it a reference image and it generates a 3D model for printing. Tripo Studio can flag thin walls before you send the file to your printer.
+
+## AI at work
+
+@Intuit and @AnthropicAI made QuickBooks in Claude generally available in the U.S. You can ask Claude to match transactions to invoices, reconcile accounts or catch up on bills. You approve each change before it goes into the books.
+
+@OpenAI expanded its deal with Millennium. More teams at the investment firm get ChatGPT and Codex, with OpenAI engineers working alongside its technology and business teams.
+
+Quantum Machines introduced Quanta. The company says its AI agent calibrated operations on a 21-qubit superconducting chip it had never seen before, without a person stepping in.
+
+## Policy and chips
+
+@Microsoft called for governments to evaluate the most capable AI models and proposed a role for cloud providers in enforcing safeguards. This is a legislative proposal.
+
+The European Commission designated AWS and Microsoft Azure as gatekeepers under the Digital Markets Act. They're the first cloud computing services to receive that designation.
+
+The U.S. Justice Department unsealed an indictment alleging that NVIDIA-powered servers were diverted to China through Megaspeed. The allegations concern the people accused of diverting the hardware.

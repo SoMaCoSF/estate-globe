@@ -1,0 +1,17 @@
+SOURCE: fixture-daily
+ISSUE: Fixture Daily — 2027-01-01
+DATE: 2027-01-01
+URL: https://example.invalid/fixture-daily/2027-01-01
+TALLY: $15M across 2 fixture companies, as counted by the author.
+
+## Funding
+
+Acme Photonics raised $10M at a $40M valuation to build lasers for fixture inference. Test Capital led the round.
+
+@widgetlabs came out of stealth with $5M. Its widget tunes fixture pipelines. That brings its total funding to $9M.
+
+## Releases
+
+Globex released Fixture Model 1. It splits a test image into layers and keeps the rest intact.
+
+Umbrella Corp introduced FixtureBot in the U.S. It files fixture paperwork for clinics.

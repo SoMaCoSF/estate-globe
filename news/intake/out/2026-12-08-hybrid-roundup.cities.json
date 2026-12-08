@@ -1,0 +1,12 @@
+[
+ {
+  "city": "brussels-eu",
+  "lat": 50.85,
+  "lon": 4.35
+ },
+ {
+  "city": "united-states",
+  "lat": 39.83,
+  "lon": -98.58
+ }
+]

@@ -1,0 +1,38 @@
+{
+ "anchors": {
+  "united-states": {
+   "basis": "geographic center of the contiguous United States \u2014 the representative point for a U.S.-stated geography, not a surveyed place",
+   "lat": 39.83,
+   "lon": -98.58
+  }
+ },
+ "issue": "mini-issue",
+ "note": "Fixture annotations: only the Umbrella Corp item states a geography (U.S. availability), so only it is placed.",
+ "records": {
+  "acme-photonics": {
+   "company": "Acme Photonics",
+   "headline": "Acme Photonics \u2014 $10M for fixture lasers",
+   "sector": "photonics"
+  },
+  "fixture-model-1": {
+   "company": "Globex",
+   "headline": "Fixture Model 1 \u2014 Globex's layered test-image editor",
+   "match": "Fixture Model 1",
+   "sector": "image models"
+  },
+  "fixturebot": {
+   "company": "Umbrella Corp",
+   "headline": "FixtureBot \u2014 files fixture paperwork in the U.S.",
+   "match": "FixtureBot",
+   "place": "United States \u2014 availability, as stated in the item",
+   "place_anchor": "united-states",
+   "place_basis": "stated in item: introduced in the U.S.; seated on the U.S. anchor, not at any company address",
+   "sector": "applied AI"
+  },
+  "widgetlabs": {
+   "company": "Widget Labs (@widgetlabs)",
+   "headline": "Widget Labs \u2014 out of stealth with $5M",
+   "sector": "developer tools"
+  }
+ }
+}
