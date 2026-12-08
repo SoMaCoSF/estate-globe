@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estate Globe · GitHub View — SOMACOSF</title>
+<meta name="description" content="Every public repository on the SoMaCoSF GitHub account, seated on the estate globe as cards in category regions — census taken from the GitHub API, private repos counted and never named.">
+<style>
+  :root{
+    --bg:#04060b; --ink:#dbe4f2; --dim:#8494ad; --faint:#55637c;
+    --gold:#C9A227; --panel:rgba(8,12,22,.88); --line:rgba(132,148,173,.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{background:var(--bg)}
+  body{font-family:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
+       color:var(--ink);background:
+       radial-gradient(1100px 500px at 18% -8%, rgba(38,64,110,.20), transparent 60%),
+       radial-gradient(900px 480px at 95% 0%, rgba(24,80,88,.14), transparent 55%), var(--bg);
+       min-height:100%}
+  a{color:inherit}
+  .wrap{max-width:1340px;margin:0 auto;padding:34px 30px 60px}
+  .eyebrow{font-size:11px;letter-spacing:.34em;color:var(--dim)}
+  .eyebrow b{color:var(--gold);font-weight:600}
+  h1{font-size:44px;font-weight:200;margin-top:10px;color:#f2f6fd;line-height:1.08}
+  h1 small{display:block;font-size:15px;color:var(--dim);letter-spacing:.14em;margin-top:10px;font-weight:400}
+  .lede{margin-top:16px;font-size:13px;line-height:1.8;color:var(--dim);max-width:780px}
+  .lede b{color:var(--ink);font-weight:600}
+  .census-line{margin-top:14px;font-size:11px;letter-spacing:.14em;color:var(--faint);line-height:1.9}
+  .census-line b{color:var(--dim);font-weight:600}
+  .viewswitch{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+  .viewswitch a{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:3px;
+    font-size:11px;letter-spacing:.22em;text-decoration:none;color:var(--dim);background:rgba(8,12,22,.6)}
+  .viewswitch a.here{border-color:var(--gold);color:var(--gold)}
+  .viewswitch a:hover{border-color:var(--gold);color:var(--gold)}
+  .filters{margin-top:26px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .chip{padding:8px 14px;border:1px solid var(--line);border-radius:3px;background:rgba(8,12,22,.6);
+    color:var(--dim);font:inherit;font-size:11px;letter-spacing:.18em;cursor:pointer}
+  .chip .n{color:var(--faint);letter-spacing:.05em}
+  .chip:hover{border-color:var(--dim);color:var(--ink)}
+  .chip.on{border-color:var(--gold);color:var(--gold)}
+  .chip.on .n{color:var(--gold)}
+  .search{margin-left:auto;background:rgba(8,12,22,.6);border:1px solid var(--line);border-radius:3px;
+    color:var(--ink);font:inherit;font-size:12px;padding:8px 12px;min-width:210px;letter-spacing:.06em}
+  .search:focus{outline:none;border-color:var(--gold)}
+  .region{margin-top:30px;border:1px solid var(--line);border-radius:8px;background:rgba(5,8,15,.72);padding:20px 20px 22px}
+  .region-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .region-name{font-size:13px;font-weight:600;letter-spacing:.24em;color:#eef3fb}
+  .region-role{font-size:9.5px;letter-spacing:.3em;color:rgba(201,162,39,.75)}
+  .region-count{font-size:10px;letter-spacing:.12em;color:var(--faint)}
+  .region-gloss{margin-top:8px;font-size:11.5px;line-height:1.7;color:var(--dim);max-width:900px}
+  .cards{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+  .card{border:1px solid rgba(132,148,173,.30);border-radius:4px;background:rgba(21,29,47,.55);padding:13px 15px 12px}
+  .card:hover{border-color:var(--ink)}
+  .card .nm{font-size:13px;color:var(--ink);text-decoration:none;word-break:break-all;line-height:1.5}
+  .card .nm:hover{color:var(--gold)}
+  .badge{display:inline-block;font-size:8.5px;letter-spacing:.18em;color:var(--faint);
+    border:1px solid rgba(132,148,173,.35);border-radius:2px;padding:1px 5px;margin-left:7px;vertical-align:2px}
+  .card .gl{margin-top:7px;font-size:11.5px;line-height:1.65;color:var(--dim)}
+  .card .gl.none{color:var(--faint);font-style:italic}
+  .card .meta{margin-top:9px;font-size:10px;letter-spacing:.1em;color:var(--faint);line-height:1.7}
+  .card .meta b{color:var(--dim);font-weight:600}
+  .empty{margin-top:14px;font-size:11.5px;line-height:1.8;color:var(--faint)}
+  .noresults{margin-top:30px;font-size:12px;color:var(--faint);letter-spacing:.08em;display:none}
+  footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:10.5px;line-height:1.9;color:var(--faint);letter-spacing:.06em}
+  footer b{color:var(--dim)}
+  @media (max-width:760px){
+    .wrap{padding:24px 14px 44px}
+    h1{font-size:30px}
+    .search{margin-left:0;width:100%}
+    .cards{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">SOMACOSF <b>·</b> ESTATE GLOBE <b>·</b> GITHUB VIEW — SOM-DOC-11160</div>
+  <h1>The account, on the globe.
+    <small>EVERY PUBLIC REPO · SEVEN REGIONS · PLACED BY A STATED RULE</small>
+  </h1>
+  <p class="lede">The globe's other views map the estate's surfaces. This one interfaces the
+  <b>SoMaCoSF GitHub account</b> itself: every public repository as a card, seated in the category
+  region a published rule assigns it. <b>Filter by category</b>, or search — the state rides in the URL.
+  Private repositories are <b>counted, never named</b>: this page shows public work only.</p>
+  <div class="census-line" id="censusline">CENSUS — LOADING…</div>
+  <div class="viewswitch">
+    <a href="/">◉ GLOBE V1 — THE TURNING EARTH</a>
+    <a href="/v2/">▦ GLOBE V2 — SCHEMATIC</a>
+    <a href="/topics/">⬡ TOPIC LAYER</a>
+    <a class="here" href="/github/">⌥ GITHUB — THE ACCOUNT (YOU ARE HERE)</a>
+  </div>
+
+  <div class="filters" id="filters"></div>
+  <div class="noresults" id="noresults">NO PUBLIC REPO MATCHES — loosen the filter or the search.</div>
+  <div id="regions"></div>
+
+  <footer id="foot"></footer>
+</div>
+<script>
+const REGIONS = [
+  ["fleet",     "FLEET · PLUGINS",        "COMPUTE",      "The Somacomarchy Omarchy fleet — one repo per plugin, plus the fleet super-repo."],
+  ["substrate", "SUBSTRATE · CRYPTO",     "IDENTITY DIE", "The UUID substrate and its proofs: IMBUUID, GYST, the protocol, geometry re-derivation."],
+  ["says",      "SAYS · GEOGRAPHY",       "EDGE I/O",     "The Says city network's repos."],
+  ["data",      "DATA · INTELLIGENCE",    "CENSUS",       "Analysis, telemetry, trackers and intelligence tooling."],
+  ["product",   "PRODUCT · SURFACES",     "SURFACES",     "Things with a user surface: sites, apps, games, dossiers, hosting."],
+  ["archive",   "ARCHIVE · FORKS",        "COLD STORAGE", "Upstream forks held on the account — the harvest shelf. Placed here by the fork flag, not by content."],
+  ["unplaced",  "UNPLACED",               "NO RULE MATCHED", "Public repos no rule could place from their name and description alone. Shown honestly rather than force-fit."],
+];
+const esc = s => (s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let REPOS = [], activeCat = "all", query = "";
+
+function render() {
+  const host = document.getElementById("regions");
+  host.innerHTML = "";
+  let visible = 0;
+  for (const [key, name, role, gloss] of REGIONS) {
+    if (activeCat !== "all" && activeCat !== key) continue;
+    const rows = REPOS.filter(r => r.category === key &&
+      (!query || (r.name + " " + (r.description || "")).toLowerCase().includes(query)));
+    if (query && rows.length === 0) continue;
+    visible += rows.length;
+    const sec = document.createElement("section");
+    sec.className = "region";
+    let cards = "";
+    if (key === "says" && rows.length === 0 && !query) {
+      cards = `<div class="empty">NO PUBLIC REPOS IN THIS REGION AT CENSUS TIME — the Says repos are not public. They are inside the private count below, named nowhere on this page.</div>`;
+    } else if (rows.length === 0) {
+      cards = `<div class="empty">NO PUBLIC REPOS IN THIS REGION AT CENSUS TIME.</div>`;
+    } else {
+      cards = `<div class="cards">` + rows.map(r => `
+        <div class="card">
+          <a class="nm" href="${esc(r.url)}">${esc(r.name)}</a>${r.fork ? '<span class="badge">FORK</span>' : ""}${r.archived ? '<span class="badge">ARCHIVED</span>' : ""}
+          ${r.description ? `<div class="gl">${esc(r.description)}</div>` : `<div class="gl none">No description on GitHub.</div>`}
+          <div class="meta"><b>${esc(r.language || "—")}</b> · ★ ${r.stars} · UPDATED ${esc((r.updated_at || "").slice(0, 10))}</div>
+        </div>`).join("") + `</div>`;
+    }
+    sec.innerHTML = `<div class="region-head"><span class="region-name">${name}</span>
+      <span class="region-role">${role}</span><span class="region-count">${rows.length} PUBLIC</span></div>
+      <div class="region-gloss">${gloss}</div>${cards}`;
+    host.appendChild(sec);
+  }
+  document.getElementById("noresults").style.display = visible === 0 ? "block" : "none";
+  const u = new URL(location.href);
+  if (activeCat !== "all") u.searchParams.set("cat", activeCat); else u.searchParams.delete("cat");
+  if (query) u.searchParams.set("q", query); else u.searchParams.delete("q");
+  history.replaceState(null, "", u);
+}
+
+function renderChips(counts) {
+  const f = document.getElementById("filters");
+  const mk = (key, label, n) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (activeCat === key ? " on" : "");
+    b.innerHTML = `${label} <span class="n">${n}</span>`;
+    b.onclick = () => { activeCat = key; renderChips(counts); render(); };
+    return b;
+  };
+  f.innerHTML = "";
+  f.appendChild(mk("all", "ALL", REPOS.length));
+  for (const [key, name] of REGIONS) f.appendChild(mk(key, name.split(" ·")[0], counts[key] || 0));
+  const s = document.createElement("input");
+  s.className = "search"; s.placeholder = "SEARCH NAME / DESCRIPTION…"; s.value = query;
+  s.oninput = () => { query = s.value.trim().toLowerCase(); render(); };
+  f.appendChild(s);
+}
+
+Promise.all([fetch("/github/repos.json").then(r => r.json()),
+             fetch("/github/census.json").then(r => r.json())]).then(([repos, census]) => {
+  REPOS = repos;
+  const counts = {};
+  for (const r of repos) counts[r.category] = (counts[r.category] || 0) + 1;
+  const p = new URLSearchParams(location.search);
+  if (p.get("cat") && REGIONS.some(([k]) => k === p.get("cat"))) activeCat = p.get("cat");
+  query = (p.get("q") || "").toLowerCase();
+  document.getElementById("censusline").innerHTML =
+    `CENSUS <b>${esc(census.fetched_at.slice(0, 10))}</b> · ACCOUNT <b>${esc(census.account)}</b> · ` +
+    `<b>${census.public_repos}</b> PUBLIC REPOS SHOWN · <b>${census.private_repos_counted_not_named}</b> PRIVATE COUNTED, NOT NAMED · ` +
+    `API TOTAL <b>${census.api_total_returned}</b> RECONCILED`;
+  document.getElementById("foot").innerHTML =
+    `<b>METHOD</b> — ${esc(census.method)}. Placement: ${esc(census.mapping_rule)}<br>` +
+    `<b>BOUNDARY</b> — public repos only; private repos contribute their count and nothing else. ` +
+    `A repo with no GitHub description says so on its card; nothing here is paraphrased or invented.<br>` +
+    `<b>STYLE</b> — built to the globe family's grammar (v2 schematic + topic layer) pending the estate STYLE.md (SOM-DOC-11159), whose filter-chip pattern this page follows.`;
+  renderChips(counts);
+  render();
+}).catch(e => {
+  document.getElementById("censusline").textContent = "CENSUS — FAILED TO LOAD (" + e + ")";
+});
+</script>
+</body>
+</html>

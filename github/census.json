@@ -1,0 +1,17 @@
+{
+ "account": "SoMaCoSF",
+ "fetched_at": "2026-12-08T17:29:47.342449+00:00",
+ "method": "gh api user/repos (authenticated, paginated) reconciled against gh api user public_repos",
+ "api_total_returned": 349,
+ "public_repos": 229,
+ "private_repos_counted_not_named": 120,
+ "public_by_category": {
+  "product": 26,
+  "archive": 142,
+  "unplaced": 25,
+  "data": 10,
+  "substrate": 10,
+  "fleet": 16
+ },
+ "mapping_rule": "Ordered, first match wins, over (name, description, language, fork): R1 fleet (omarchy name) > R2 says (says name) > R3 substrate keywords > R4 product keywords > R5 data keywords > R6 forks to archive shelf > R7 unplaced. Topics are near-absent on this account (228/229 public repos carry none at census time), so placement leans on name + description."
+}
