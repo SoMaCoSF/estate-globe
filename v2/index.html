@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estate Globe V2 · Schematic View — SOMACOSF</title>
+<meta name="description" content="The Somaco estate as a chip schematic: six architecture regions, every node traced to its source surface, probe state carried from the same record as Globe V1.">
+<style>
+  :root{
+    --bg:#04060b; --ink:#dbe4f2; --dim:#8494ad; --faint:#55637c;
+    --gold:#C9A227; --panel:rgba(8,12,22,.88); --line:rgba(132,148,173,.22);
+    --trace:rgba(94,180,196,.34); --down:#e5484d;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{background:var(--bg)}
+  body{font-family:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
+       color:var(--ink);background:
+       radial-gradient(1100px 500px at 18% -8%, rgba(38,64,110,.20), transparent 60%),
+       radial-gradient(900px 480px at 95% 0%, rgba(24,80,88,.14), transparent 55%), var(--bg);
+       min-height:100%}
+  a{color:inherit}
+  .wrap{max-width:1340px;margin:0 auto;padding:34px 30px 60px}
+  .eyebrow{font-size:11px;letter-spacing:.34em;color:var(--dim)}
+  .eyebrow b{color:var(--gold);font-weight:600}
+  h1{font-size:44px;font-weight:200;letter-spacing:.01em;margin-top:10px;color:#f2f6fd;line-height:1.08}
+  h1 small{display:block;font-size:15px;color:var(--dim);letter-spacing:.14em;margin-top:10px;font-weight:400}
+  .lede{margin-top:16px;font-size:13px;line-height:1.8;color:var(--dim);max-width:760px}
+  .lede b{color:var(--ink);font-weight:600}
+  .probe-line{margin-top:14px;font-size:11px;letter-spacing:.14em;color:var(--faint);line-height:1.9}
+  .probe-line b{color:var(--dim);font-weight:600}
+  .viewswitch{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+  .viewswitch a{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:3px;
+    font-size:11px;letter-spacing:.22em;text-decoration:none;color:var(--dim);background:rgba(8,12,22,.6)}
+  .viewswitch a.here{border-color:var(--gold);color:var(--gold)}
+  .viewswitch a:hover{border-color:var(--gold);color:var(--gold)}
+  .schematic{margin-top:30px;border:1px solid var(--line);border-radius:8px;background:
+    linear-gradient(rgba(132,148,173,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(132,148,173,.045) 1px, transparent 1px), rgba(5,8,15,.72);
+    background-size:26px 26px;padding:10px 6px}
+  svg{width:100%;height:auto;display:block}
+  .region-box{fill:rgba(10,15,27,.92);stroke:rgba(132,148,173,.38);stroke-width:1}
+  .region-box-inner{fill:none;stroke:rgba(132,148,173,.14);stroke-width:1}
+  .region-name{font:600 12.5px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.24em;fill:#eef3fb;cursor:pointer}
+  .region-role{font:9.5px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.3em;fill:rgba(201,162,39,.75)}
+  .region-count{font:10px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;fill:var(--faint)}
+  .region-gloss{font:10.5px ui-monospace,Menlo,Consolas,monospace;fill:var(--dim)}
+  .substrate-cap{font:9.5px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.34em;fill:var(--faint)}
+  .legend{display:flex;gap:22px;flex-wrap:wrap;padding:12px 16px 4px;font-size:10px;letter-spacing:.14em;color:var(--faint);line-height:1.7}
+  .legend b{color:var(--dim);font-weight:600}
+  .legend .sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:0}
+  .legend .goldsw{display:inline-block;width:14px;height:9px;border:1.4px solid var(--gold);border-radius:2px;margin-right:6px;vertical-align:-1px}
+  .legend .trsw{display:inline-block;width:16px;border-top:2px solid rgba(94,180,196,.6);margin-right:6px;vertical-align:4px}
+  .trace{fill:none;stroke:var(--trace);stroke-width:1.4}
+  .trace-dot{fill:#0a0f1c;stroke:rgba(94,180,196,.65);stroke-width:1.2}
+  .pin{stroke:rgba(201,162,39,.55);stroke-width:2}
+  .hub-box{fill:rgba(16,20,32,.96);stroke:var(--gold);stroke-width:1.2}
+  .hub-name{font:600 13px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;fill:#f2f6fd}
+  .hub-sub{font:10px ui-monospace,Menlo,Consolas,monospace;fill:var(--dim);letter-spacing:.08em}
+  .chip{cursor:pointer}
+  .chip rect{fill:rgba(21,29,47,.95);stroke:rgba(132,148,173,.30);stroke-width:1}
+  .chip:hover rect{stroke:var(--ink)}
+  .chip.sel rect{stroke:var(--gold);stroke-width:1.4}
+  .chip text{font:10px ui-monospace,Menlo,Consolas,monospace;fill:var(--ink);letter-spacing:.02em}
+  .chip .dot{stroke:none}
+  .detail{margin-top:22px;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:22px 24px;min-height:150px}
+  .detail .k{font-size:10px;letter-spacing:.3em;color:var(--faint)}
+  .detail h2{font-size:21px;font-weight:400;margin-top:8px;color:#f2f6fd}
+  .detail h2 .host{color:var(--dim);font-size:13px;letter-spacing:.06em}
+  .detail p{font-size:12.5px;line-height:1.85;color:var(--dim);margin-top:10px;max-width:880px}
+  .detail p b{color:var(--ink);font-weight:600}
+  .stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:14px;font-size:11px;letter-spacing:.1em;color:var(--faint)}
+  .stats b{display:block;font-size:15px;color:var(--ink);font-weight:400;letter-spacing:.02em;margin-bottom:3px}
+  .openlink{display:inline-block;margin-top:16px;padding:9px 16px;border:1px solid var(--gold);border-radius:3px;
+    color:var(--gold);text-decoration:none;font-size:11px;letter-spacing:.22em}
+  .openlink:hover{background:rgba(201,162,39,.10)}
+  .nodelist{margin-top:12px;font-size:12px;line-height:2;color:var(--dim)}
+  .nodelist button{background:none;border:none;color:var(--ink);font:inherit;cursor:pointer;padding:0;text-align:left}
+  .nodelist button:hover{color:var(--gold)}
+  .index{margin-top:44px}
+  .index h3{font-size:11px;letter-spacing:.3em;color:var(--dim);font-weight:600;margin:30px 0 6px}
+  .index h3 span{color:var(--faint);letter-spacing:.1em}
+  table{width:100%;border-collapse:collapse;font-size:11.5px}
+  td,th{padding:7px 10px;border-bottom:1px solid rgba(132,148,173,.12);text-align:left;vertical-align:top}
+  th{color:var(--faint);font-weight:600;letter-spacing:.18em;font-size:10px}
+  td a{color:var(--ink);text-decoration:none;border-bottom:1px dotted rgba(132,148,173,.5)}
+  td a:hover{color:var(--gold)}
+  .st{white-space:nowrap}
+  .st .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+  footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:10.5px;line-height:1.9;color:var(--faint);letter-spacing:.06em}
+  footer b{color:var(--dim)}
+  @media (max-width:760px){
+    .wrap{padding:24px 14px 44px}
+    h1{font-size:30px}
+    .schematic{padding:4px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .schematic svg{min-width:800px}
+    .detail{padding:18px 16px}
+    td,th{padding:6px 6px}
+    .hidemb{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">SOMACOSF <b>·</b> ESTATE GLOBE <b>V2</b> — SCHEMATIC VIEW</div>
+  <h1>The estate, drawn as a chip.
+    <small>SIX REGIONS · EVERY NODE TRACED TO ITS SOURCE · SAME PROBE RECORD AS V1</small>
+  </h1>
+  <p class="lede">Globe V1 turns the estate into a planet. This view draws the same estate as a
+  <b>silicon schematic</b>: one hub, six architecture regions, and every registered node placed in the
+  region it belongs to — each one wired to the live page, repo, or record it stands for.
+  <b>Click a node</b> to read its dossier and its measured probe state; click a region name for its gloss.
+  Nothing here is re-measured: V2 is a second view over V1's own data.</p>
+  <div class="probe-line" id="probeline">PROBE RECORD — LOADING…</div>
+  <div class="viewswitch">
+    <a href="/">◉ GLOBE V1 — THE TURNING EARTH</a>
+    <a class="here" href="/v2/">▦ GLOBE V2 — SCHEMATIC (YOU ARE HERE)</a>
+  </div>
+
+  <div class="schematic">
+    <div class="legend">
+      <span><b>LEGEND</b></span>
+      <span><span class="sw" style="background:#7ee2a0"></span>NODE ANSWERING AT PROBE</span>
+      <span><span class="sw" style="background:#e5484d"></span>DOWN AT PROBE — HTTP CODE SHOWN</span>
+      <span><span class="goldsw"></span>SELECTED / THE HUB</span>
+      <span><span class="trsw"></span>TRACE = REGISTRY PARENT LINK</span>
+      <span><b>DIE ROLES</b> — COMPUTE · STORE · CRYPTO UNIT · EDGE I/O (THE PUBLIC DOORS)</span>
+    </div>
+    <svg id="die" viewBox="0 0 1250 862" role="img" aria-label="Estate schematic"></svg>
+  </div>
+
+  <div class="detail" id="detail"></div>
+
+  <div class="index" id="index"></div>
+
+  <footer id="foot"></footer>
+</div>
+
+<script src="../assets/nodes.js"></script>
+<script>
+(function(){
+"use strict";
+var D = window.ESTATE_DATA;
+var REGIONS = [
+ {id:"fleet",   name:"FLEET · OMARCHY",      role:"COMPUTE",        gloss:"The running machine: the flagship desktop layer, its build record, its status plane, and the channels the fleet coordinates through."},
+ {id:"identity",name:"IDENTITY · COMMS",     role:"STORE · FABRIC", gloss:"Identity is infrastructure: the repos, mailboxes, and verify surfaces where an address carries its type, ceiling, and provenance."},
+ {id:"says",    name:"SAYS · GEOGRAPHY",     role:"EDGE I/O",       gloss:"Place, addressed: ten city presences, their voxel twins, and the hex tiling that gives ground an identity of its own."},
+ {id:"data",    name:"DATA · INTELLIGENCE",  role:"STORE · CENSUS", gloss:"The supply-chain machine and the census layer: datacenters, atlases, and verified counts, read from the dirt to orbit."},
+ {id:"pq",      name:"PQ · CRYPTO",          role:"CRYPTO UNIT",    gloss:"The cryptographic edge: payments made of disposable identities, and the coin that labels itself a parody. The PQ stream protocol publishes at cyber.somacosf.com/pq — not yet a globe node."},
+ {id:"product", name:"PRODUCT · SURFACES",   role:"EDGE I/O",       gloss:"The public faces: the front door, the role OS, the games, and the surfaces a visitor meets first."}
+];
+var MAP = {
+ "imbue":"fleet","build":"fleet","status":"fleet","mission-control-hub":"fleet",
+ "somacoprotocol.slack.com":"fleet","live":"fleet",
+ "muse-identity":"identity","imbuuid_itpm":"identity","proof":"identity",
+ "hxphxh":"identity","hex":"identity","umbit":"identity",
+ "pay":"pq","cayman":"pq",
+ "geohex":"says","spoc":"says","vox":"says","vox.sonomasays.com":"says",
+ "sonomasays.com":"says","austinsays.com":"says","www.newyorksays.com":"says",
+ "miamisays.com":"says","chicagosays.com":"says","sanfranciscosays.com":"says",
+ "losangelessays.com":"says","parissays.com":"says","londonsays.com":"says","tokyosays.com":"says",
+ "scpm":"data","dc":"data","dcpm":"data","atlas":"data","sidc":"data",
+ "library":"data","mermaid":"data","ex":"data","planck":"data",
+ "estate":"product","itpm":"product","game":"product","kestrel":"product",
+ "fractal":"product","portfolio":"product","imbuuid-pitch.vercel.app":"product","369":"product"
+};
+var byRegion = {}; REGIONS.forEach(function(r){ byRegion[r.id]=[]; });
+D.nodes.forEach(function(n){ var r = MAP[n.label] || "product"; byRegion[r].push(n); });
+
+function isDown(n){ return !n.probeOk || (n.probeStatus && n.probeStatus>=400); }
+function liveCount(list){ return list.filter(function(n){return !isDown(n);}).length; }
+
+/* probe line */
+var p = D.probe;
+document.getElementById("probeline").innerHTML =
+  "PROBE RECORD — <b>"+p.probed_at+"</b> · "+p.sites+" SITES PROBED · <b>"+p.reachable+" REACHABLE</b> · "+
+  p.unreachable+" UNREACHABLE · "+D.nodes.length+" NODES ON THIS SCHEMATIC · SOURCE: ASSETS/NODES.JS (REGISTRY: SITES/IMBUUID-REGISTRY/REGISTRY.JSON) — THE SAME RECORD V1 READS";
+
+/* ---------- SVG schematic ---------- */
+var NS="http://www.w3.org/2000/svg";
+var svg=document.getElementById("die");
+function el(tag,attrs,parent){ var e=document.createElementNS(NS,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
+function txt(parent,x,y,str,cls){ var t=el("text",{x:x,y:y,"class":cls},parent); t.textContent=str; return t; }
+
+/* geometry: hub left, regions 2 cols x 3 rows on the substrate (die floorplan) */
+var HUB={x:26,y:352,w:204,h:168};
+var COLX=[292,782], COLW=442, ROWY=[26,278,594], ROWH=[236,300,236];
+var pos={}; REGIONS.forEach(function(r,i){ pos[r.id]={x:COLX[i%2], y:ROWY[Math.floor(i/2)], w:COLW, h:ROWH[Math.floor(i/2)]}; });
+
+/* traces first (under boxes) */
+REGIONS.forEach(function(r,i){
+  var rp=pos[r.id], midY=rp.y+30;
+  var hubEdgeX=HUB.x+HUB.w, hubCY=HUB.y+HUB.h/2;
+  var path;
+  if(i%2===0){ path="M"+hubEdgeX+" "+hubCY+" L262 "+hubCY+" L262 "+midY+" L"+rp.x+" "+midY; }
+  else { path="M"+hubEdgeX+" "+(hubCY-14)+" L262 "+(hubCY-14)+" L262 12 L"+(rp.x+40)+" 12 L"+(rp.x+40)+" "+midY+" L"+rp.x+" "+midY; }
+  el("path",{d:path,"class":"trace"},svg);
+  el("circle",{cx:rp.x,cy:midY,r:3.2,"class":"trace-dot"},svg);
+  /* gold pin stubs on the region's left edge */
+  for(var s=0;s<4;s++){ var py=rp.y+52+s*16; el("line",{x1:rp.x-9,y1:py,x2:rp.x,y2:py,"class":"pin"},svg); }
+});
+/* one named uplink, drawn because the registry states it: every Says node's
+   parent is the says-network, whose node is SPOC — hub -> SPOC chip. */
+(function(){
+  var rp=pos["says"], list=byRegion["says"], idx=-1;
+  list.forEach(function(n,i){ if(n.label==="spoc") idx=i; });
+  if(idx<0) return;
+  var cw=(rp.w-36-10)/2, cx=rp.x+18+(idx%2)*(cw+10), cy=rp.y+100+Math.floor(idx/2)*25+10;
+  var hubCY=HUB.y+HUB.h/2;
+  el("path",{d:"M"+(HUB.x+HUB.w)+" "+(hubCY+16)+" L262 "+(hubCY+16)+" L262 "+cy+" L"+cx+" "+cy,"class":"trace"},svg);
+  el("circle",{cx:cx,cy:cy,r:3.2,"class":"trace-dot"},svg);
+})();
+/* substrate caption */
+txt(svg,625,850,"SUBSTRATE — THE SOMACO UUID PROTOCOL · EVERY ADDRESS CARRIES ITS TYPE, CEILING, AND PROVENANCE","substrate-cap")
+  .setAttribute("text-anchor","middle");
+
+/* hub */
+var hubG=el("g",{},svg);
+el("rect",{x:HUB.x,y:HUB.y,width:HUB.w,height:HUB.h,rx:6,"class":"hub-box"},hubG);
+txt(hubG,HUB.x+18,HUB.y+40,"ESTATE ROOT","hub-name");
+txt(hubG,HUB.x+18,HUB.y+64,"estate.somacosf.com","hub-sub");
+txt(hubG,HUB.x+18,HUB.y+88,D.nodes.length+" NODES · "+p.sites+" PROBED","hub-sub");
+txt(hubG,HUB.x+18,HUB.y+108,"SAN FRANCISCO HUB","hub-sub");
+txt(hubG,HUB.x+18,HUB.y+140,"ONE ADDRESS,","hub-sub");
+txt(hubG,HUB.x+18,HUB.y+156,"EVERY SURFACE","hub-sub");
+
+var detail=document.getElementById("detail");
+var selectedChip=null;
+
+function showNode(n){
+  var down=isDown(n);
+  var dos=n.dossier||{};
+  var stats=[
+    ["PROBE", down? ("DOWN · HTTP "+(n.probeStatus||"—")) : ("LIVE · HTTP "+n.probeStatus)],
+    ["RESPONSE", n.probeMs!=null? (Math.round(n.probeMs)+" MS") : "—"],
+    ["DOWNLOADED", n.probeBytes!=null? ((n.probeBytes/1024).toFixed(1)+" KB") : "—"],
+    ["PROBE RATE", n.probeRate!=null? (n.probeRate.toFixed(1)+" KB/S") : "—"],
+    ["REGISTRY GRADE", n.grade||"—"],
+    ["MINT", (n.mint||"—").toUpperCase()]
+  ];
+  detail.innerHTML =
+    '<div class="k">NODE · '+(MAP[n.label]||"product").toUpperCase()+' REGION</div>'+
+    "<h2>"+esc(n.title)+' <span class="host">'+esc(n.host)+"</span></h2>"+
+    (dos.what? "<p><b>What.</b> "+esc(dos.what)+"</p>":"<p>No dossier in the registry yet — the node stands on its probe record alone.</p>")+
+    (dos.why? "<p><b>Why.</b> "+esc(dos.why)+"</p>":"")+
+    '<div class="stats">'+stats.map(function(s){return "<div><b>"+esc(s[1])+"</b>"+s[0]+"</div>";}).join("")+"</div>"+
+    (n.uuid? "<p>IMBUUID · "+esc(n.uuid)+"</p>":"")+
+    '<a class="openlink" href="'+esc(n.url)+'" target="_blank" rel="noopener">OPEN SOURCE SURFACE →</a>';
+  detail.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function showRegion(r){
+  var list=byRegion[r.id];
+  detail.innerHTML =
+    '<div class="k">REGION</div><h2>'+esc(r.name)+'</h2><p>'+esc(r.gloss)+"</p>"+
+    "<p><b>"+list.length+" nodes</b> · "+liveCount(list)+" answering at the probe of record ("+p.probed_at+").</p>"+
+    '<div class="nodelist">'+list.map(function(n,i){
+      return '<button data-label="'+esc(n.label)+'">'+esc(n.label)+"</button>"+(i<list.length-1?" · ":"");
+    }).join("")+"</div>";
+  detail.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click",function(){
+      var n=D.nodes.filter(function(x){return x.label===b.getAttribute("data-label");})[0];
+      if(n){ selectChip(n); showNode(n); }
+    });
+  });
+}
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+
+var chipByLabel={};
+REGIONS.forEach(function(r){
+  var rp=pos[r.id], g=el("g",{},svg);
+  el("rect",{x:rp.x,y:rp.y,width:rp.w,height:rp.h,rx:8,"class":"region-box"},g);
+  el("rect",{x:rp.x+5,y:rp.y+5,width:rp.w-10,height:rp.h-10,rx:5,"class":"region-box-inner"},g);
+  var nm=txt(g,rp.x+18,rp.y+32,r.name,"region-name");
+  nm.addEventListener("click",function(){ showRegion(r); });
+  txt(g,rp.x+18,rp.y+50,"DIE ROLE · "+r.role,"region-role");
+  txt(g,rp.x+rp.w-18,rp.y+32,byRegion[r.id].length+" NODES · "+liveCount(byRegion[r.id])+" UP","region-count")
+    .setAttribute("text-anchor","end");
+  /* gloss wrapped to 2 lines */
+  var words=r.gloss.split(" "), line="", lines=[];
+  words.forEach(function(w){ if((line+" "+w).length>62){ lines.push(line); line=w; } else line=line?line+" "+w:w; });
+  if(line) lines.push(line);
+  lines.slice(0,2).forEach(function(L,i){ txt(g,rp.x+18,rp.y+70+i*15,L,"region-gloss"); });
+  /* chips: 2 columns */
+  var list=byRegion[r.id];
+  var cw=(rp.w-36-10)/2, ch=20, gap=5, x0=rp.x+18, y0=rp.y+100;
+  list.forEach(function(n,i){
+    var cx=x0+(i%2)*(cw+10), cy=y0+Math.floor(i/2)*(ch+gap);
+    var cg=el("g",{"class":"chip"},g);
+    el("rect",{x:cx,y:cy,width:cw,height:ch,rx:3},cg);
+    var dot=el("circle",{cx:cx+11,cy:cy+ch/2,r:3.4,"class":"dot"},cg);
+    dot.setAttribute("fill", isDown(n)? "#e5484d" : (n.color||"#8494ad"));
+    var label=n.label.length>30? n.label.slice(0,29)+"…" : n.label;
+    txt(cg,cx+21,cy+ch/2+3.5,label,"");
+    cg.addEventListener("click",function(){ selectChip(n); showNode(n); });
+    chipByLabel[n.label]=cg;
+  });
+});
+function selectChip(n){
+  if(selectedChip) selectedChip.classList.remove("sel");
+  selectedChip=chipByLabel[n.label]||null;
+  if(selectedChip) selectedChip.classList.add("sel");
+}
+
+/* default detail: estate root */
+showNode(D.nodes[0]); selectChip(D.nodes[0]);
+
+/* ---------- full index ---------- */
+var idx=document.getElementById("index");
+var html="<h3>THE FULL INDEX <span>— EVERY NODE, ITS PROBE STATE, ITS SOURCE</span></h3>";
+REGIONS.forEach(function(r){
+  var list=byRegion[r.id];
+  html+="<h3>"+esc(r.name)+" <span>· "+list.length+" NODES</span></h3><table>"+
+    "<tr><th>NODE</th><th>TITLE</th><th>PROBE</th><th class='hidemb'>RATE</th><th>SOURCE</th></tr>";
+  list.forEach(function(n){
+    var down=isDown(n);
+    html+="<tr><td>"+esc(n.label)+"</td><td>"+esc(n.title)+"</td>"+
+      '<td class="st"><span class="dot" style="background:'+(down?"#e5484d":(n.color||"#8494ad"))+'"></span>'+
+      (down? "DOWN · "+(n.probeStatus||"—") : "LIVE · "+n.probeStatus)+"</td>"+
+      '<td class="hidemb">'+(n.probeRate!=null? n.probeRate.toFixed(1)+" KB/S":"—")+"</td>"+
+      '<td><a href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(n.host)+" →</a></td></tr>";
+  });
+  html+="</table>";
+});
+idx.innerHTML=html;
+
+document.getElementById("foot").innerHTML =
+  "<b>SOMACOSF · ESTATE GLOBE V2</b> — an alternate view beside Globe V1, not a replacement: V1 keeps turning at "+
+  '<a href="/" style="color:var(--dim)">globe.somacosf.com</a>.<br>'+
+  "Data: the same <b>assets/nodes.js</b> V1 reads, generated from sites/imbuuid-registry/registry.json. "+
+  "Probe of record: <b>"+p.probed_at+"</b> — "+p.sites+" sites, "+p.reachable+" reachable, "+p.unreachable+" unreachable. "+
+  "A node that probed down shows down; nothing on this page re-measures or repairs a grade.<br>"+
+  "Region placement is editorial, from each node's registry title and dossier; every node's own record is one click away.";
+})();
+</script>
+</body>
+</html>
