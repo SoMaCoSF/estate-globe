@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estate Globe · Somaco Screen Saver</title>
+<script>
+/* Embed bare mode (?embed=bare): the real globe, labels, rotation and
+   dossier cards, with HUD text and panels hidden. Additive only; the
+   default page is unchanged. Used by vertical.somacosf.com hero. */
+if (new URLSearchParams(location.search).get('embed') === 'bare') {
+  document.documentElement.classList.add('bare');
+}
+</script>
 <style>
   :root{
     --bg:#04060b; --ink:#dbe4f2; --dim:#8494ad; --faint:#55637c;
@@ -131,6 +139,10 @@
   #popNoteClose{float:right;background:none;border:none;color:var(--dim);font-size:15px;
                 line-height:1;cursor:pointer;font-family:inherit;padding:0 0 4px 10px}
   #popNoteClose:hover{color:var(--ink)}
+  /* bare embed: hide HUD only, keep globe, labels, tip, card, pop */
+  html.bare header, html.bare aside, html.bare footer,
+  html.bare #layers, html.bare #mbar{display:none !important}
+  html.bare #card{left:12px;width:min(336px,calc(100% - 24px))}
   @media (max-width:720px){
     header{top:12px;left:14px;right:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
     .eyebrow{font-size:9px;letter-spacing:.24em}
@@ -951,7 +963,8 @@ function init(THREE) {
        camera steps back until the whole earth fits the width. Desktop
        geometry is untouched: the step-back never engages there. */
     const mobile = innerWidth <= 720;
-    globe.position.x = mobile ? 0 : -0.85;
+    const bare = document.documentElement.classList.contains('bare');
+    globe.position.x = (mobile || bare) ? 0 : -0.85;
     const zNeed = 2.0 / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * aspect);
     camera.position.z = Math.max(5.8, Math.min(zNeed, 16));
     camera.updateProjectionMatrix();
